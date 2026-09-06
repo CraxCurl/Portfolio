@@ -5,7 +5,7 @@ export function pageMetadata(path: string, title: string, description: string): 
   const preview = {
     title: `${title} | ${profile.name}`,
     description,
-    images: ["/opengraph-image"],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: profile.name + " | " + profile.role }],
   };
   return {
     title,

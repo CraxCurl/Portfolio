@@ -32,15 +32,6 @@ export const metadata: Metadata = {
     template: `%s | Vinayak Tripathi`,
   },
   description: siteDescription,
-  keywords: [
-    "Vinayak Tripathi",
-    "Vinayak Tripathi VIT Chennai",
-    "AI Developer",
-    "Full Stack Developer",
-    "Multi Agent AI",
-    "Next.js Portfolio",
-    "CSE AI Robotics",
-  ],
   authors: [{ name: profile.name, url: profile.links.linkedin }],
   creator: profile.name,
   alternates: {
@@ -56,6 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/opengraph-image"],
     title: siteTitle,
     description: siteDescription,
   },
@@ -77,7 +69,7 @@ const jsonLd = {
       name: "Vinayak Tripathi",
       url: "https://yourthera.xyz",
       image: "https://yourthera.xyz/avatar.jpg",
-      jobTitle: "AI & Full Stack Developer",
+      description: profile.headline,
       affiliation: {
         "@type": "CollegeOrUniversity",
         name: "Vellore Institute of Technology Chennai",
