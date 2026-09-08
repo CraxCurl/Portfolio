@@ -69,9 +69,6 @@ export default function PageHeader({
                 accentColor,
               )}
             >
-              <span className="sr-only">
-                Vinayak Tripathi | AI &amp; Full Stack Developer at VIT Chennai |{" "}
-              </span>
               <span className="block">{title}</span>
             </h1>
 

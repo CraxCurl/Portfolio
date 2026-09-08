@@ -54,7 +54,7 @@ export default function ScreenNavigator({ currentId }: ScreenNavigatorProps) {
           className="w-full text-[9px] sm:w-auto"
         >
           <Link href={nextSection.href}>
-            <span className="text-primary-foreground/70">{nextSection.tag}</span>
+            <span className="text-primary-foreground">{nextSection.tag}</span>
             <span className="font-bold">{nextSection.label}</span>
             <ArrowRight className="ml-2 size-3.5" />
           </Link>
