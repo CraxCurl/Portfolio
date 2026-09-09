@@ -68,12 +68,25 @@ const landmarks = {
 
 export type LandscapeName = keyof typeof landmarks;
 
+export function PixelSun() {
+  return (
+    <svg aria-hidden="true" viewBox="111 6 18 18" className="absolute right-3 top-3 size-6 sm:right-[8%] sm:top-5 sm:size-8 -z-10" shapeRendering="crispEdges">
+      <Sun />
+    </svg>
+  );
+}
+
+function Sun() {
+  return <path fill="#ffba3b" className="dark:fill-primary" d="M116 6h8v2h3v3h2v8h-2v3h-3v2h-8v-2h-3v-3h-2v-8h2V8h3Z" />;
+}
+
 export default function Landscape({ name }: { name: LandscapeName }) {
   return (
     <svg viewBox="0 0 160 48" aria-hidden="true" shapeRendering="crispEdges"
-      className="block w-full max-w-md border-2 border-foreground dark:border-muted">
+      preserveAspectRatio={name === "home" ? "none" : undefined}
+      className={name === "home" ? "block h-24 w-full" : "block w-full max-w-md border-2 border-foreground dark:border-muted"}>
       <rect width="160" height="48" fill={sky} className="dark:fill-card" />
-      <path fill="#ffba3b" className="dark:fill-primary" d="M116 6h8v2h3v3h2v8h-2v3h-3v2h-8v-2h-3v-3h-2v-8h2V8h3Z" />
+      {name !== "home" && <Sun />}
       <path fill="#fffdf0" className="dark:fill-border" d="M12 12h6V9h4V7h9v2h4v3h7v2H12Zm89 4h5v-2h9v2h7v2h-21Z" />
       <path fill={grass} className="dark:fill-[#506728]" d="M0 29h9v-4h8v-4h6v4h7v4h9v4h5v-5h6v-3h6v4h6v5h36v-4h7v-4h8v-4h6v4h6v3h7v-5h8v-4h8v3h6v4h6v21H0Z" />
       <path fill={shade} className="dark:fill-muted" d="M0 28h12v3h9v4h12v3h14v2h60v-4h11v-3h13v-3h14v-3h15v21H0Z" />
