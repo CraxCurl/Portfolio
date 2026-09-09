@@ -3,7 +3,7 @@
 import FlowerHeart, { type Origin } from "./FlowerHeart";
 import Link from "next/link";
 import { Trash2 } from "lucide-react";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { drawBuilder, drawReturn, plans, returnDuration, workTime } from "./builder-art";
 import { bridgeDuration, bridgePose, drawBridge, drawFlowers, giftDuration, giftPose, activityDeck, drawExtra, drawFireflies, extraPose, type Activity } from "./builder-routines";
 import { setStevePreference, useStevePreference } from "./steve-preference";
@@ -37,14 +37,14 @@ export default function Builder() {
     };
   }, []);
   const label = "retro cursor-pointer py-2 text-[9px] text-muted-foreground uppercase hover:text-primary";
-  if (staticMode) return null;
+  if (!preference) return null;
   if (preference === "binned") {
     return <Link href="/contact#steve" className={label}>Steve is away 😢 · Contact</Link>;
   }
   const enabled = preference === "on" || preference === "returning";
   return (
     <>
-      {preference === "returning" ? <ReturningSteve /> : enabled && <WalkingSteve />}
+      {preference === "returning" && !staticMode ? <ReturningSteve /> : enabled && <WalkingSteve staticMode={staticMode} />}
       <button type="button" aria-pressed={enabled} className={label}
         onClick={() => setStevePreference(enabled ? "off" : "on")}>
         Builder {enabled ? "ON" : "OFF"}
@@ -84,13 +84,17 @@ function ReturningSteve() {
   );
 }
 
-function WalkingSteve() {
+type Placement = { x: number; footerY?: number };
+const restingSpot: Placement = { x: 0 };
+
+function WalkingSteve({ staticMode }: { staticMode: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [heart, setHeart] = useState<Origin | null>(null);
   const handle = useRef<HTMLButtonElement>(null);
   const bin = useRef<HTMLDivElement>(null);
   const grab = useRef<{ id: number; x: number; y: number } | null>(null);
-  const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
+  const [placement, setSpot] = useState<Placement | null>(null);
+  const spot = placement ?? (staticMode ? restingSpot : null);
   const [held, setHeld] = useState(false);
   const [over, setOver] = useState(false);
 
@@ -103,21 +107,28 @@ function WalkingSteve() {
     }
     const button = event.currentTarget;
     const footer = button.closest("footer");
-    if (footer && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 4) {
-      const bounds = footer.getBoundingClientRect();
-      const { clientX: x, clientY: y } = event;
-      if (x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom) {
-        // Store the center relative to the footer so it follows layout changes.
-        const rect = button.getBoundingClientRect();
-        setSpot({
-          x: (rect.left + rect.width / 2 - bounds.left - footer.clientLeft) / footer.clientWidth,
-          y: (rect.top + rect.height / 2 - bounds.top - footer.clientTop) / footer.clientHeight,
-        });
-        setHeart(null);
-      } else if (spot) {
-        setSpot(null);
-      }
+    const { clientX: x, clientY: y } = event;
+    if (Math.hypot(x - start.x, y - start.y) <= 4) {
+      if (placement && !staticMode) setSpot(null);
+      cancel();
+      return;
     }
+
+    // Use the release coordinates even if the last pointermove was coalesced.
+    button.style.translate = `${x - start.x}px ${y - start.y}px`;
+    const rect = button.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    const bounds = footer?.getBoundingClientRect();
+    const atEdge = y >= window.innerHeight - button.offsetHeight;
+    if (!atEdge && footer && bounds && y >= bounds.top && y <= bounds.bottom) {
+      setSpot({
+        x: (center - bounds.left - footer.clientLeft) / footer.clientWidth,
+        footerY: (rect.top + rect.height / 2 - bounds.top - footer.clientTop) / footer.clientHeight,
+      });
+    } else {
+      setSpot({ x: center / document.documentElement.clientWidth });
+    }
+    setHeart(null);
     cancel();
   }
 
@@ -154,15 +165,16 @@ function WalkingSteve() {
     return x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const surface = canvas.current;
     const ctx = surface?.getContext("2d");
     const button = handle.current;
     if (!button || !surface || !ctx) return;
 
     if (spot) {
-      button.style.transform = "translate(-50%, -50%)";
+      button.style.transform = spot.footerY === undefined ? "translateX(-50%)" : "translate(-50%, -50%)";
       surface.style.transform = "";
+
       ctx.clearRect(0, 0, surface.width, surface.height);
       ctx.save();
       ctx.translate(128, 77);
@@ -298,7 +310,7 @@ function WalkingSteve() {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(request);
     };
-  }, [spot]);
+  }, [spot, staticMode]);
 
   return (
     <>
@@ -321,12 +333,12 @@ function WalkingSteve() {
         type="button"
         aria-label="Grab Steve. Press Enter then Delete to hide, or Escape to cancel."
         aria-pressed={held}
-        title={spot ? "Drag to reposition or move outside the footer to resume walking" : "Drag Steve onto the footer or into the bin"}
+        title={placement && !staticMode ? "Drag to move or tap to resume walking" : "Drag Steve to the bottom, footer or bin"}
         style={spot ? {
           left: `clamp(22px, ${spot.x * 100}%, 100% - 22px)`,
-          top: `clamp(35px, ${spot.y * 100}%, 100% - 35px)`,
+          top: spot.footerY === undefined ? undefined : `clamp(35px, ${spot.footerY * 100}%, 100% - 35px)`,
         } : undefined}
-        className={`${spot ? "absolute overflow-clip" : "fixed bottom-[env(safe-area-inset-bottom)] left-0"} z-[105] h-[54px] w-11 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]`}
+        className={`${spot?.footerY !== undefined ? "absolute" : "fixed bottom-[env(safe-area-inset-bottom)] left-0"} ${spot ? "overflow-clip" : ""} z-[105] h-[54px] w-11 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]`}
         onPointerDown={event => {
           if (!event.isPrimary || event.button !== 0 || grab.current) return;
           event.preventDefault();
