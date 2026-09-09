@@ -20,7 +20,7 @@ export const profile = {
   pressStart: "PRESS START",
   insertCoin: "INSERT COIN TO CONTINUE",
   tagline:
-    "I study AI and robotics at VIT Chennai. I build tools that help people navigate the web, multiplayer games for campus events and connected safety devices.",
+    "I’m a computer science undergraduate studying AI and robotics at VIT Chennai. I build accessible web tools, multiplayer games for campus events and connected safety devices.",
   // Links. `email` is the public address shown on the page; the address the
   // contact form actually delivers to lives in `CONTACT_TO_EMAIL`.
   email: "vinayak02tripathi2006@gmail.com",
@@ -296,15 +296,15 @@ export const projects: Project[] = [
     repo: "https://github.com/CraxCurl/AscendIQ",
     year: "2026",
     accent: "pink",
-    featured: true,
     highlight: "Round 2 · Faraway Hackathon",
   },
   {
     name: "Pixel Heist",
-    tagline: "Interactive real time image trivia engine",
+    featured: true,
+    tagline: "Live image trivia for TechnoVIT Expo 2026",
     description:
-      "Built for TechnoVIT Expo 2026 at VIT Chennai. A full stack real time image trivia platform featuring dynamic HTML5 canvas pixelation algorithms, live WebSocket synchronization between host and presenter screens, progressive hint reveals, and Cloudinary media pipeline.",
-    stack: ["React 19", "Node.js", "Socket.IO", "HTML5 Canvas", "WebSockets"],
+      "How can a host reveal clues without giving away the answer? Pixel Heist starts with a pixelated image. Each hint reveals more detail, while Socket.IO keeps the host and audience screens in sync.",
+    stack: ["React 19", "Node.js", "Socket.IO", "HTML5 Canvas", "Cloudinary", "WebSockets"],
     category: "web",
     live: "https://pixel-heist-steel.vercel.app",
     repo: "https://github.com/CraxCurl/Pixel-Heist",
