@@ -36,13 +36,13 @@ export default function Hero() {
           key={block}
           aria-hidden="true"
           className={cn(
-            "absolute -z-10 hidden animate-pixel-bob opacity-70 xl:block",
+            "absolute -z-10 hidden opacity-70 xl:block",
             block,
           )}
         />
       ))}
 
-      <div className="mx-auto grid w-full max-w-6xl gap-16 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12 lg:pb-14">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12 lg:pb-14">
         {/* Title screen */}
         <div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -64,29 +64,30 @@ export default function Hero() {
 
           <h1
             id="home-heading"
-            className="retro text-pixel mt-4 text-2xl leading-[1.35] text-foreground sm:text-4xl lg:text-[3.6rem]"
+            className="retro text-pixel mt-4 text-2xl leading-[1.35] text-foreground sm:text-4xl lg:text-[clamp(3rem,4.8vw,3.6rem)]"
           >
-            <span className="block">{profile.titleTop}</span>
+            <span className="block">{profile.titleTop} </span>
             <span className="mt-2 block text-primary">{profile.titleBottom}</span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground">
             {profile.tagline}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-5">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
             <Button asChild size="lg" className="text-[10px]">
               <Link href="/adventures">
-                View builds
+                Projects
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </Button>
 
             <Button asChild size="lg" variant="outline" className="text-[10px]">
-              <a href="/Vinayak-Tripathi-Resume.pdf" download>Resume ↓</a>
+              <Link href="/contact">Contact</Link>
             </Button>
 
             <div className="flex items-center gap-4">
+              <a className="font-bold underline underline-offset-4" href="/Vinayak-Tripathi-Resume.pdf" download>Resume ↓</a>
               <Button asChild size="icon" variant="ghost" aria-label="GitHub profile">
                 <a href={profile.links.github} target="_blank" rel="noreferrer">
                   <GithubIcon className="size-5" />
@@ -100,13 +101,13 @@ export default function Hero() {
             </div>
           </div>
 
-          <p className="retro mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] text-muted-foreground">
+          <p className="retro mt-10 hidden sm:flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] text-muted-foreground">
             <Kbd>D</Kbd>
             <span className="uppercase">toggles day / night</span>
             <span aria-hidden="true" className="text-primary">
               ·
             </span>
-            <span className="animate-pixel-blink text-accent uppercase">
+            <span className="text-accent uppercase">
               {profile.insertCoin}
             </span>
           </p>
@@ -170,7 +171,7 @@ export default function Hero() {
             className="retro flex items-center gap-2 text-[9px] text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             Quest Log
-            <ArrowRight className="size-3.5 animate-pixel-bob" aria-hidden="true" />
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </dl>
       </div>

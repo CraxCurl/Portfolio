@@ -49,7 +49,7 @@ export default function Home() {
                   Explore The Portfolio
                 </h2>
                 <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-                  Each realm contains detailed deep dives, interactive inspect tools, and full logs.
+                  Find my experience, skills, projects and achievements.
                 </p>
               </div>
 
@@ -120,7 +120,7 @@ export default function Home() {
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="retro text-[10px] text-accent uppercase">
-                  Featured Build Spotlight
+                  Featured project
                 </p>
                 <h2 className="retro text-pixel mt-2 text-xl text-foreground sm:text-2xl uppercase">
                   {featuredProject.name}
@@ -181,7 +181,7 @@ export default function Home() {
 
                   <Button asChild variant="outline" size="lg" className="w-full text-[10px] sm:w-auto">
                     <Link href="/adventures">
-                      Inspect All Save Slots
+                      All projects
                       <ArrowRight className="ml-2 size-3.5" />
                     </Link>
                   </Button>
