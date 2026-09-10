@@ -95,6 +95,8 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
   const grab = useRef<{ id: number; x: number; y: number } | null>(null);
   const [placement, setSpot] = useState<Placement | null>(null);
   const spot = placement ?? (staticMode ? restingSpot : null);
+  const releaseBottom = useRef<number | null>(null);
+  const fall = useRef<Animation | null>(null);
   const [held, setHeld] = useState(false);
   const [over, setOver] = useState(false);
 
@@ -126,6 +128,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
         footerY: (rect.top + rect.height / 2 - bounds.top - footer.clientTop) / footer.clientHeight,
       });
     } else {
+      releaseBottom.current = rect.bottom;
       setSpot({ x: center / document.documentElement.clientWidth });
     }
     setHeart(null);
@@ -175,13 +178,34 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
       button.style.transform = spot.footerY === undefined ? "translateX(-50%)" : "translate(-50%, -50%)";
       surface.style.transform = "";
 
-      ctx.clearRect(0, 0, surface.width, surface.height);
-      ctx.save();
-      ctx.translate(128, 77);
-      ctx.scale(spot.x > .5 ? -1 : 1, 1);
-      drawBuilder(ctx, plans[0], 0, 0, true);
-      ctx.restore();
-      return;
+      const from = releaseBottom.current;
+      releaseBottom.current = null;
+      const distance = from === null ? 0 : button.getBoundingClientRect().bottom - from;
+      const animate = !staticMode && distance > 10;
+      const paint = (airborne: boolean) => {
+        ctx.clearRect(0, 0, surface.width, surface.height);
+        ctx.save();
+        ctx.translate(128, 77);
+        ctx.scale(spot.x > .5 ? -1 : 1, 1);
+        drawBuilder(ctx, plans[0], 0, 0, true, airborne);
+        ctx.restore();
+      };
+      paint(animate);
+      if (animate) {
+        const bounce = Math.min(12, distance * .07);
+        const animation = button.animate([
+          { translate: `0 -${distance}px`, easing: "cubic-bezier(.33,0,.67,.33)" },
+          { translate: "0 0", offset: .75, easing: "ease-out" },
+          { translate: `0 -${bounce}px`, offset: .875, easing: "ease-in" },
+          { translate: "0 0" },
+        ], { duration: Math.min(850, 32 * Math.sqrt(distance)) });
+        fall.current = animation;
+        animation.onfinish = () => paint(false);
+      }
+      return () => {
+        fall.current?.cancel();
+        fall.current = null;
+      };
     }
 
     const drawActivity = activityDeck();
