@@ -92,7 +92,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
   const [heart, setHeart] = useState<Origin | null>(null);
   const handle = useRef<HTMLButtonElement>(null);
   const bin = useRef<HTMLDivElement>(null);
-  const grab = useRef<{ id: number; x: number; y: number } | null>(null);
+  const grab = useRef<{ id: number; x: number; y: number; offset?: number } | null>(null);
   const [placement, setSpot] = useState<Placement | null>(null);
   const spot = placement ?? (staticMode ? restingSpot : null);
   const releaseBottom = useRef<number | null>(null);
@@ -117,7 +117,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
     }
 
     // Use the release coordinates even if the last pointermove was coalesced.
-    button.style.translate = `${x - start.x}px ${y - start.y}px`;
+    button.style.translate = `${x - start.x}px ${y - start.y + (start.offset ?? 0)}px`;
     const rect = button.getBoundingClientRect();
     const center = rect.left + rect.width / 2;
     const bounds = footer?.getBoundingClientRect();
@@ -366,14 +366,21 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
         onPointerDown={event => {
           if (!event.isPrimary || event.button !== 0 || grab.current) return;
           event.preventDefault();
+          let offset = 0;
+          if (fall.current?.playState === "running") {
+            const top = event.currentTarget.getBoundingClientRect().top;
+            fall.current.finish();
+            offset = top - event.currentTarget.getBoundingClientRect().top;
+            event.currentTarget.style.translate = `0 ${offset}px`;
+          }
           event.currentTarget.setPointerCapture(event.pointerId);
-          grab.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          grab.current = { id: event.pointerId, x: event.clientX, y: event.clientY, offset };
           setHeld(true);
         }}
         onPointerMove={event => {
           const start = grab.current;
           if (!start || start.id !== event.pointerId) return;
-          event.currentTarget.style.translate = `${event.clientX - start.x}px ${event.clientY - start.y}px`;
+          event.currentTarget.style.translate = `${event.clientX - start.x}px ${event.clientY - start.y + (start.offset ?? 0)}px`;
           setOver(nearBin(event));
         }}
         onPointerUp={drop}
