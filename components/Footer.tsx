@@ -1,6 +1,5 @@
 import Builder from "./Builder";
 import Link from "next/link";
-import ConsoleNav from "./ConsoleNav";
 import { profile } from "@/lib/data";
 import { GithubIcon, HeartIcon, LinkedinIcon } from "@/components/PixelIcon";
 import { Button } from "@/components/ui/8bit/button";
@@ -48,7 +47,7 @@ function TickerTrack({ isDuplicate = false }: { isDuplicate?: boolean }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t-4 border-foreground bg-card/50 dark:border-ring">
+    <footer className="relative border-t-4 border-foreground bg-card/50 dark:border-ring">
       {/* Ticker */}
       <div className="relative overflow-hidden border-b-4 border-foreground bg-primary py-3 dark:border-ring">
         <input id="pause-ticker" type="checkbox" className="peer sr-only motion-reduce:hidden" aria-label="Pause footer ticker" />
@@ -61,7 +60,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Link
               href="/"
@@ -76,31 +75,28 @@ export default function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {profile.headline}
             </p>
-
-            <div className="mt-7 flex items-center gap-4">
-              <Button asChild size="icon" variant="ghost" aria-label="GitHub profile">
-                <a href={profile.links.github} target="_blank" rel="noreferrer">
-                  <GithubIcon className="size-5" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                size="icon"
-                variant="ghost"
-                aria-label="LinkedIn profile"
-              >
-                <a
-                  href={profile.links.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <LinkedinIcon className="size-5" />
-                </a>
-              </Button>
-            </div>
           </div>
-
-          <ConsoleNav />
+          <div className="flex items-center gap-4">
+            <Button asChild size="icon" variant="ghost" aria-label="GitHub profile">
+              <a href={profile.links.github} target="_blank" rel="noreferrer">
+                <GithubIcon className="size-5" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="icon"
+              variant="ghost"
+              aria-label="LinkedIn profile"
+            >
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <LinkedinIcon className="size-5" />
+              </a>
+            </Button>
+          </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t-4 border-dashed border-foreground pt-8 lg:flex-row sm:items-center sm:justify-between dark:border-ring">

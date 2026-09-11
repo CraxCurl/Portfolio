@@ -18,9 +18,9 @@ export default function Builder() {
     const ticker = document.querySelector(".animate-pixel-marquee");
     let inView = false;
     function sync() {
-      const quiet = conserve || motion.matches || document.hidden;
+      const quiet = conserve || motion.matches;
       setStaticMode(quiet);
-      ticker?.toggleAttribute("data-running", inView && !quiet);
+      ticker?.toggleAttribute("data-running", inView && !quiet && !document.hidden);
     }
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -90,8 +90,36 @@ function WalkingSteve() {
   const handle = useRef<HTMLButtonElement>(null);
   const bin = useRef<HTMLDivElement>(null);
   const grab = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
   const [held, setHeld] = useState(false);
   const [over, setOver] = useState(false);
+
+  function drop(event: PointerEvent<HTMLButtonElement>) {
+    const start = grab.current;
+    if (!start || start.id !== event.pointerId) return;
+    if (nearBin(event)) {
+      setStevePreference("binned");
+      return;
+    }
+    const button = event.currentTarget;
+    const footer = button.closest("footer");
+    if (footer && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 4) {
+      const bounds = footer.getBoundingClientRect();
+      const { clientX: x, clientY: y } = event;
+      if (x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom) {
+        // Store the center relative to the footer so it follows layout changes.
+        const rect = button.getBoundingClientRect();
+        setSpot({
+          x: (rect.left + rect.width / 2 - bounds.left - footer.clientLeft) / footer.clientWidth,
+          y: (rect.top + rect.height / 2 - bounds.top - footer.clientTop) / footer.clientHeight,
+        });
+        setHeart(null);
+      } else if (spot) {
+        setSpot(null);
+      }
+    }
+    cancel();
+  }
 
   function cancel() {
     grab.current = null;
@@ -131,6 +159,18 @@ function WalkingSteve() {
     const ctx = surface?.getContext("2d");
     const button = handle.current;
     if (!button || !surface || !ctx) return;
+
+    if (spot) {
+      button.style.transform = "translate(-50%, -50%)";
+      surface.style.transform = "";
+      ctx.clearRect(0, 0, surface.width, surface.height);
+      ctx.save();
+      ctx.translate(128, 77);
+      ctx.scale(spot.x > .5 ? -1 : 1, 1);
+      drawBuilder(ctx, plans[0], 0, 0, true);
+      ctx.restore();
+      return;
+    }
 
     const drawActivity = activityDeck();
     let next: Activity = "build";
@@ -258,15 +298,15 @@ function WalkingSteve() {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(request);
     };
-  }, []);
+  }, [spot]);
 
   return (
     <>
       {heart && <FlowerHeart origin={heart} />}
       {held && (
-        <div aria-hidden="true" className="fixed inset-0 z-[104] cursor-grabbing touch-none bg-black/20 backdrop-blur-sm">
+        <div aria-hidden="true" className="fixed inset-0 z-[104] cursor-grabbing touch-none bg-black/10">
           <div ref={bin}
-            className="absolute bottom-[max(6rem,20vh)] left-1/2 grid size-24 -translate-x-1/2 place-items-center">
+            className="absolute top-[max(1rem,env(safe-area-inset-top))] left-1/2 grid size-24 -translate-x-1/2 place-items-center">
             <div className={`grid size-16 place-items-center border-4 border-foreground shadow-[4px_4px_var(--foreground)] transition-transform ${over ? "scale-110 bg-red-700 text-white" : "bg-card text-foreground"}`}>
               <Trash2 size={32} strokeWidth={2.5} />
             </div>
@@ -281,8 +321,12 @@ function WalkingSteve() {
         type="button"
         aria-label="Grab Steve. Press Enter then Delete to hide, or Escape to cancel."
         aria-pressed={held}
-        title="Drag Steve to the bin"
-        className="fixed bottom-[env(safe-area-inset-bottom)] left-0 z-[105] h-[54px] w-11 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]"
+        title={spot ? "Drag to reposition or move outside the footer to resume walking" : "Drag Steve onto the footer or into the bin"}
+        style={spot ? {
+          left: `clamp(22px, ${spot.x * 100}%, 100% - 22px)`,
+          top: `clamp(35px, ${spot.y * 100}%, 100% - 35px)`,
+        } : undefined}
+        className={`${spot ? "absolute overflow-clip" : "fixed bottom-[env(safe-area-inset-bottom)] left-0"} z-[105] h-[54px] w-11 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]`}
         onPointerDown={event => {
           if (!event.isPrimary || event.button !== 0 || grab.current) return;
           event.preventDefault();
@@ -296,11 +340,7 @@ function WalkingSteve() {
           event.currentTarget.style.translate = `${event.clientX - start.x}px ${event.clientY - start.y}px`;
           setOver(nearBin(event));
         }}
-        onPointerUp={event => {
-          if (grab.current?.id !== event.pointerId) return;
-          if (nearBin(event)) setStevePreference("binned");
-          else cancel();
-        }}
+        onPointerUp={drop}
         onLostPointerCapture={cancel}
         onPointerCancel={cancel}
         onBlur={cancel}
