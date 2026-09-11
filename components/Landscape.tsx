@@ -12,6 +12,7 @@ function Pine({ x, y }: { x: number; y: number }) {
 }
 
 const landmarks = {
+  home: null,
   journey: (
     <>
       <path fill="#64729b" className="dark:fill-background" d="M42 43v-4h7v-3h5v-4h5v-3h6v-4h5v-5h6v-4h8v5h4v4h4v4h6v5h4v4h8v5Z" />
