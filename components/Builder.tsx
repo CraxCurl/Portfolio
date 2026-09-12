@@ -340,7 +340,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
     <>
       {heart && <FlowerHeart origin={heart} />}
       {held && (
-        <div aria-hidden="true" className="fixed inset-0 z-[104] cursor-grabbing touch-none bg-black/10">
+        <div aria-hidden="true" className="fixed inset-0 z-[104] cursor-grabbing touch-none bg-black/15 backdrop-blur-sm">
           <div ref={bin}
             className="absolute top-[max(1rem,env(safe-area-inset-top))] left-1/2 grid size-24 -translate-x-1/2 place-items-center">
             <div className={`grid size-16 place-items-center border-4 border-foreground shadow-[4px_4px_var(--foreground)] transition-transform ${over ? "scale-110 bg-red-700 text-white" : "bg-card text-foreground"}`}>
