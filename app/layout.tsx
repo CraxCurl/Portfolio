@@ -112,7 +112,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={cn(pressStart.variable, body.variable, "antialiased")}
+      className={cn(pressStart.variable, body.variable, "dark antialiased")}
     >
       <head>
         <script
@@ -123,7 +123,7 @@ export default function RootLayout({
       <body className="scanlines crt-vignette min-h-dvh font-sans">
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
