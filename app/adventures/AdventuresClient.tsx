@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight, Play, Sparkles, Filter } from "lucide-react";
 import { featuredProject, projects, type Project, type ProjectCategory } from "@/lib/data";
@@ -24,17 +25,17 @@ const accents: Record<Project["accent"], { text: string; block: string; border: 
   pink: { text: "text-accent", block: "bg-accent", border: "hover:border-accent" },
   lime: { text: "text-primary", block: "bg-primary", border: "hover:border-primary" },
   sky: {
-    text: "text-sky-600 dark:text-secondary",
+    text: "text-sky-800 dark:text-secondary",
     block: "bg-sky-600 dark:bg-primary",
     border: "hover:border-sky-500 dark:hover:border-primary",
   },
   violet: {
-    text: "text-violet-600 dark:text-secondary",
+    text: "text-violet-800 dark:text-secondary",
     block: "bg-violet-600 dark:bg-primary",
     border: "hover:border-violet-500 dark:hover:border-primary",
   },
   amber: {
-    text: "text-yellow-600 dark:text-secondary",
+    text: "text-yellow-800 dark:text-secondary",
     block: "bg-yellow-600 dark:bg-primary",
     border: "hover:border-yellow-500 dark:hover:border-primary",
   },
@@ -143,7 +144,7 @@ export default function AdventuresClient() {
       <PageHeader
         scene="adventures"
         screenTag="SAVE SLOTS // SCREEN 04"
-        title="The Save Slots"
+        title="Projects"
         subtitle="Adventures: Shipped AI & Full Stack Projects"
         lead="Search my projects by name or technology, from AI assistants to ESP32 safety devices."
         badge={`${projects.length} Projects`}
@@ -239,7 +240,7 @@ export default function AdventuresClient() {
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="retro flex items-center gap-2 text-[9px] text-accent uppercase font-bold">
                       <span aria-hidden="true" className="size-2.5 bg-accent" />
-                      Slot 01 · Primary Save
+                      Featured project
                     </p>
                     {featuredProject.highlight && (
                       <Badge className="text-[8px] bg-accent text-accent-foreground">
@@ -251,9 +252,9 @@ export default function AdventuresClient() {
                     </span>
                   </div>
 
-                  <h3 className="retro mt-5 text-xl font-bold uppercase text-accent sm:text-2xl">
+                  <h2 className="retro mt-5 text-xl font-bold uppercase text-accent sm:text-2xl">
                     {featuredProject.name}
-                  </h3>
+                  </h2>
 
                   <p className="retro mt-2 text-xs font-bold text-foreground sm:text-sm">
                     {featuredProject.tagline}
@@ -262,12 +263,24 @@ export default function AdventuresClient() {
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     {featuredProject.description}
                   </p>
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    {[
+                      ["waiting", "Pixel Heist waiting for the organizer to upload an image"],
+                      ["answer", "Pixel Heist revealing the answer with confetti and elapsed time"],
+                    ].map(([screen, alt]) => (
+                      <a key={screen} href={`/heist-${screen}.webp`} className="text-sm font-bold underline underline-offset-4">
+                        <Image src={`/heist-${screen}.webp`} alt={alt} width={1280} height={720}
+                          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 42vw, 260px" className="mb-2 border-2 border-foreground" />
+                        {screen === "waiting" ? "Waiting room" : "Answer reveal"} ↗
+                      </a>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="flex flex-col justify-between gap-6 border-t-2 border-dashed border-border pt-6 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-10">
                   <div>
                     <p className="retro mb-3 text-[9px] text-muted-foreground uppercase">
-                      Architecture &amp; Loadout
+                      Stack
                     </p>
                     <StackList stack={featuredProject.stack} />
                   </div>
@@ -327,9 +340,9 @@ export default function AdventuresClient() {
 
                       {/* Title & Tagline */}
                       <div className="mt-4">
-                        <h3 className={cn("retro text-sm font-bold uppercase sm:text-base", accent.text)}>
+                        <h2 className={cn("retro text-sm font-bold uppercase sm:text-base", accent.text)}>
                           {project.name}
-                        </h3>
+                        </h2>
                         <p className="retro mt-2 text-[9px] leading-relaxed text-foreground font-semibold">
                           {project.tagline}
                         </p>
@@ -391,9 +404,9 @@ export default function AdventuresClient() {
                 <GithubIcon className="mr-1.5 size-3" />
                 GitHub Vault
               </Badge>
-              <h3 className="retro text-base font-bold uppercase sm:text-lg text-foreground">
+              <h2 className="retro text-base font-bold uppercase sm:text-lg text-foreground">
                 These Are Just Featured Projects
-              </h3>
+              </h2>
               <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-lg">
                 Looking for more? Explore all repositories, experimental builds, hardware prototypes, and open source code directly on GitHub.
               </p>
