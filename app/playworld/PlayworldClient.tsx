@@ -22,12 +22,12 @@ export default function PlayworldClient() {
         title="The Trophy Room"
         subtitle="Playworld: Hackathon Achievements & Open Source Selections"
         lead="Selections, hackathon runs and certifications worth putting on the shelf."
-        badge="Accredited Honors"
-        accentColor="text-yellow-500 dark:text-secondary"
+        badge="Trophy shelf"
+        accentColor="text-yellow-800 dark:text-secondary"
       >
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="retro text-[8px] uppercase">
-            <Star className="mr-1 size-2.5 text-yellow-500 dark:text-secondary" />
+            <Star className="mr-1 size-2.5 text-yellow-800 dark:text-secondary" />
             Hall of Fame
           </Badge>
           <Badge variant="secondary" className="retro text-[8px] uppercase">
@@ -42,7 +42,7 @@ export default function PlayworldClient() {
           <div className="border-4 border-foreground bg-card/60 dark:border-ring">
             <div className="border-b-2 border-foreground bg-muted/50 px-4 py-2 dark:border-ring">
               <p className="retro text-[9px] text-accent uppercase font-bold">
-                HIGH SCORE LEADERBOARD // STAT TRACKER
+                HIGH SCORES
               </p>
             </div>
             <dl className="grid grid-cols-2 divide-x-2 divide-y-2 divide-foreground sm:grid-cols-4 sm:divide-y-0 dark:divide-ring">
@@ -117,7 +117,7 @@ export default function PlayworldClient() {
 
                         <Separator className="my-4" />
 
-                        <p className="text-xs leading-relaxed text-muted-foreground">
+                        <p className="text-sm leading-relaxed text-muted-foreground">
                           {achievement.description}
                         </p>
                       </div>
