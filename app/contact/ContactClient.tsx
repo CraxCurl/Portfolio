@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, MapPin, Send, Clock } from "lucide-react";
+import { Check, MapPin, Send } from "lucide-react";
 import { contact, profile } from "@/lib/data";
 import { setStevePreference, useStevePreference } from "@/components/steve-preference";
 import PageHeader from "@/components/PageHeader";
@@ -22,7 +22,7 @@ type State =
   | { status: "sent"; receipt: boolean }
   | { status: "error"; error: string };
 
-const fallbackError = "Something broke on the way out. Please reach out via LinkedIn or email directly.";
+const fallbackError = "Could not confirm delivery. Your draft is still in the form. Try again or email me directly.";
 
 export default function ContactClient() {
   const steve = useStevePreference();
@@ -32,6 +32,12 @@ export default function ContactClient() {
   const [company, setCompany] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
 
+  const [invalidField, setInvalidField] = useState<string | null>(null);
+  const errors = {
+    name: "Enter your name.",
+    email: "Enter a complete email address, such as ada@example.com.",
+    message: "Write a message before sending.",
+  };
   const sending = state.status === "sending";
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -41,11 +47,22 @@ export default function ContactClient() {
       return;
     }
 
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+    const invalid = !name.trim() ? "name"
+      : !validEmail ? "email"
+      : !message.trim() ? "message"
+      : null;
+    if (invalid) {
+      setInvalidField(invalid);
+      document.getElementById("contact-" + invalid)?.focus();
+      return;
+    }
     setState({ status: "sending" });
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
+        signal: AbortSignal.timeout(20000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message, company }),
       });
@@ -58,7 +75,7 @@ export default function ContactClient() {
         return;
       }
 
-      setState({ status: "sent", receipt: payload.receipt !== false });
+      setState({ status: "sent", receipt: payload.receipt === true });
       setName("");
       setEmail("");
       setMessage("");
@@ -75,14 +92,10 @@ export default function ContactClient() {
         title="Player 2, Join?"
         subtitle="Contact: Collaboration, Internships & Direct Messaging"
         lead="Internships, collaborations, or a problem you cannot stop thinking about: all transmissions welcome."
-        badge="Transmissions Online"
+        badge="Contact"
         accentColor="text-accent"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className="retro text-[8px] uppercase">
-            <Clock className="mr-1 size-2.5 text-primary" />
-            Fast Response
-          </Badge>
           <Badge variant="secondary" className="retro text-[8px] uppercase">
             {profile.location.split(",")[0]}
           </Badge>
@@ -115,7 +128,7 @@ export default function ContactClient() {
           </div>
         </Reveal>
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
           {/* Left Column: Direct Transmission Routes */}
           <Reveal className="px-2 lg:px-0">
             <Card font="normal" className="[--card-spacing:--spacing(6)] h-full border-2 border-border">
@@ -140,7 +153,7 @@ export default function ContactClient() {
                       rel="noreferrer"
                     >
                       <LinkedinIcon className="mr-2 size-4" />
-                      Connect on LinkedIn
+                      LinkedIn
                     </a>
                   </Button>
 
@@ -152,7 +165,7 @@ export default function ContactClient() {
                   >
                     <a href={profile.links.github} target="_blank" rel="noreferrer">
                       <GithubIcon className="mr-2 size-4" />
-                      View GitHub Profile
+                      GitHub
                     </a>
                   </Button>
 
@@ -172,7 +185,7 @@ export default function ContactClient() {
                 <div className="border-t border-dashed border-border pt-4 flex flex-col gap-2.5">
                   <p className="retro flex items-center gap-2 text-[9px] text-muted-foreground uppercase">
                     <MailIcon className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-                    <span>Email: <span className="font-mono lowercase select-all text-foreground">{profile.email}</span></span>
+                    <span>Email: <span className="font-mono text-xs lowercase select-all text-foreground">{profile.email}</span></span>
                   </p>
                   <p className="retro flex items-center gap-2 text-[9px] text-muted-foreground uppercase">
                     <MapPin className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
@@ -187,19 +200,25 @@ export default function ContactClient() {
           <Reveal delay={0.1} className="px-2">
             <Card font="normal" className="[--card-spacing:--spacing(6)] border-2 border-border">
               <CardContent className="flex-1">
-                <form onSubmit={onSubmit} className="flex flex-col gap-6">
+                <form onSubmit={onSubmit} noValidate aria-busy={sending}
+                  onChange={() => {
+                    setInvalidField(null);
+                    if (!sending) setState({ status: "idle" });
+                  }} className="flex flex-col gap-6">
                   <div className="border-b border-dashed border-border pb-3">
-                    <p className="retro text-[10px] text-accent uppercase font-bold">
-                      Direct Message Dispatch
-                    </p>
+                    <h2 className="retro text-xs text-accent uppercase">Send a message</h2>
+                    <p className="mt-2 text-sm">All fields are required.</p>
                   </div>
 
                   <div className="flex flex-col gap-2.5">
                     <Label htmlFor="contact-name" className="text-[9px] uppercase font-bold">
-                      Player Name
+                      Your name
                     </Label>
                     <Input
                       id="contact-name"
+                      readOnly={sending}
+                      aria-invalid={invalidField === "name"}
+                      aria-describedby={invalidField === "name" ? "name-error" : undefined}
                       name="name"
                       required
                       maxLength={80}
@@ -207,8 +226,9 @@ export default function ContactClient() {
                       placeholder="Ada Lovelace"
                       value={name}
                       onChange={(event) => setName(event.target.value)}
-                      className="text-xs"
+                      className="text-base"
                     />
+                    {invalidField === "name" && <p role="alert" className="text-sm font-bold text-destructive" id="name-error">{errors.name}</p>}
                   </div>
 
                   <div className="flex flex-col gap-2.5">
@@ -217,6 +237,9 @@ export default function ContactClient() {
                     </Label>
                     <Input
                       id="contact-email"
+                      readOnly={sending}
+                      aria-invalid={invalidField === "email"}
+                      aria-describedby={invalidField === "email" ? "email-error" : undefined}
                       name="email"
                       type="email"
                       required
@@ -225,16 +248,20 @@ export default function ContactClient() {
                       placeholder="ada@example.com"
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
-                      className="text-xs"
+                      className="text-base"
                     />
+                    {invalidField === "email" && <p role="alert" className="text-sm font-bold text-destructive" id="email-error">{errors.email}</p>}
                   </div>
 
                   <div className="flex flex-col gap-2.5">
                     <Label htmlFor="contact-message" className="text-[9px] uppercase font-bold">
-                      Transmission Content
+                      Message
                     </Label>
                     <Textarea
                       id="contact-message"
+                      readOnly={sending}
+                      aria-invalid={invalidField === "message"}
+                      aria-describedby={invalidField === "message" ? "message-error" : undefined}
                       name="message"
                       required
                       rows={6}
@@ -242,8 +269,9 @@ export default function ContactClient() {
                       placeholder="What are we building together?"
                       value={message}
                       onChange={(event) => setMessage(event.target.value)}
-                      className="resize-none text-xs leading-relaxed"
+                      className="resize-y text-base leading-relaxed"
                     />
+                    {invalidField === "message" && <p role="alert" className="text-sm font-bold text-destructive" id="message-error">{errors.message}</p>}
                   </div>
 
                   {/* Honeypot for spam bots */}
@@ -272,30 +300,20 @@ export default function ContactClient() {
                       ) : (
                         <Send className="mr-2 size-4" aria-hidden="true" />
                       )}
-                      {sending ? "Transmitting Signal..." : "Send Transmission"}
+                      {sending ? "Sending…" : "Send message"}
                     </Button>
 
-                    <p className="retro text-center text-[8px] leading-relaxed text-muted-foreground">
-                      {sending ? (
-                        <span className="animate-pixel-blink text-primary">
-                          Encrypting &amp; Dispatching to inbox...
-                        </span>
-                      ) : (
-                        "Sent via secure Resend relay with receipt copy"
-                      )}
-                    </p>
+                    <p className="text-center text-sm" role="status">{sending && "Sending your message…"}</p>
                   </div>
 
                   <div aria-live="polite">
                     {state.status === "sent" && (
                       <Alert font="normal" className="border-2 border-primary bg-primary/10">
                         <AlertTitle className="retro text-[10px] text-primary">
-                          Transmission Received
+                          Message sent
                         </AlertTitle>
                         <AlertDescription className="text-xs text-foreground mt-1">
-                          {state.receipt
-                            ? `Your message has landed in ${profile.firstName}'s inbox: a confirmation receipt has been dispatched to your email.`
-                            : `Your message has landed in ${profile.firstName}'s inbox.`}
+                          {state.receipt ? "A confirmation was sent to your email." : "Your message was sent without an email receipt."}
                         </AlertDescription>
                       </Alert>
                     )}
@@ -303,7 +321,7 @@ export default function ContactClient() {
                     {state.status === "error" && (
                       <Alert font="normal" variant="destructive">
                         <AlertTitle className="retro text-[10px]">
-                          Transmission Error
+                          Message not sent
                         </AlertTitle>
                         <AlertDescription className="text-xs mt-1">
                           {state.error}
