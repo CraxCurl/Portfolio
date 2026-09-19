@@ -29,7 +29,7 @@
   --popover: oklch(0.982 0.013 92.5);
   --popover-foreground: oklch(0.216 0.031 265.8);
 
-  --primary: oklch(0.556 0.183 152.4);
+  --primary: #086437;
   --primary-foreground: oklch(0.985 0.012 92.5);
 
   --secondary: oklch(0.529 0.221 300.5);
@@ -38,7 +38,7 @@
   --muted: oklch(0.905 0.02 92.1);
   --muted-foreground: oklch(0.446 0.028 265.5);
 
-  --accent: oklch(0.617 0.234 3.2);
+  --accent: #ac174c;
   --accent-foreground: oklch(0.985 0.012 92.5);
 
   --destructive: oklch(0.559 0.226 28.6);
@@ -290,7 +290,7 @@ html.light { color-scheme: light; }
     linear-gradient(to right, var(--grid-line, var(--border)) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line, var(--border)) 1px, transparent 1px);
   background-size: 32px 32px;
-  opacity: 0.35;
+  opacity: 0.11;
 }
 
 .pixelated {
@@ -371,8 +371,7 @@ html.light { color-scheme: light; }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
   .scanlines::after,
@@ -399,3 +398,11 @@ html.light { color-scheme: light; }
   transform: translateY(2px);
   box-shadow: none;
 }
+
+:where(a, button, summary, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 5px;
+  scroll-margin-block: 7rem;
+}
+main :is(h1, h2, h3, p, li) { overflow-wrap: anywhere; }
+.animate-pixel-marquee:not([data-running]) { animation-play-state: paused; }

@@ -10,7 +10,34 @@ import { setStevePreference, useStevePreference } from "./steve-preference";
 
 export default function Builder() {
   const preference = useStevePreference();
+  const [staticMode, setStaticMode] = useState(true);
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    const conserve = !!device.connection?.saveData || (device.deviceMemory ?? 8) <= 4 || device.hardwareConcurrency <= 4;
+    const ticker = document.querySelector(".animate-pixel-marquee");
+    let inView = false;
+    function sync() {
+      const quiet = conserve || motion.matches || document.hidden;
+      setStaticMode(quiet);
+      ticker?.toggleAttribute("data-running", inView && !quiet);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    if (ticker) observer.observe(ticker);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
   const label = "retro cursor-pointer py-2 text-[9px] text-muted-foreground uppercase hover:text-primary";
+  if (staticMode) return null;
   if (preference === "binned") {
     return <Link href="/contact#steve" className={label}>Steve is away 😢 · Contact</Link>;
   }
