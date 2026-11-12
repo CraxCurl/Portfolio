@@ -405,4 +405,3 @@ html.light { color-scheme: light; }
   scroll-margin-block: 7rem;
 }
 main :is(h1, h2, h3, p, li) { overflow-wrap: anywhere; }
-.animate-pixel-marquee:not([data-running]) { animation-play-state: paused; }

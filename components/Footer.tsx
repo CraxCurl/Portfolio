@@ -1,3 +1,4 @@
+import FooterTicker from "./FooterTicker";
 import Builder from "./Builder";
 import Link from "next/link";
 import { profile } from "@/lib/data";
@@ -48,16 +49,10 @@ function TickerTrack({ isDuplicate = false }: { isDuplicate?: boolean }) {
 export default function Footer() {
   return (
     <footer className="relative border-t-4 border-foreground bg-card/50 dark:border-ring">
-      {/* Ticker */}
-      <div className="relative overflow-hidden border-b-4 border-foreground bg-primary py-3 dark:border-ring">
-        <input id="pause-ticker" type="checkbox" className="peer sr-only motion-reduce:hidden" aria-label="Pause footer ticker" />
-        <label htmlFor="pause-ticker" aria-hidden="true"
-          className="absolute inset-y-0 right-0 z-10 grid w-11 cursor-pointer place-items-center bg-foreground text-background before:content-['Ⅱ'] peer-checked:before:content-['▶'] peer-focus-visible:ring-4 peer-focus-visible:ring-inset peer-focus-visible:ring-amber-400 motion-reduce:hidden" />
-        <div className="flex w-max animate-pixel-marquee peer-checked:[animation-play-state:paused]">
-          <TickerTrack />
-          <TickerTrack isDuplicate />
-        </div>
-      </div>
+      <FooterTicker>
+        <TickerTrack />
+        <TickerTrack isDuplicate />
+      </FooterTicker>
 
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">

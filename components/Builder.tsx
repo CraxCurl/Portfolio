@@ -1,5 +1,6 @@
 "use client";
 
+import { conserveMotion } from "./conserve-motion";
 import FlowerHeart, { type Origin } from "./FlowerHeart";
 import Link from "next/link";
 import { Trash2 } from "lucide-react";
@@ -13,28 +14,11 @@ export default function Builder() {
   const [staticMode, setStaticMode] = useState(true);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-    const conserve = !!device.connection?.saveData || (device.deviceMemory ?? 8) <= 4 || device.hardwareConcurrency <= 4;
-    const ticker = document.querySelector(".animate-pixel-marquee");
-    let inView = false;
-    function sync() {
-      const quiet = conserve || motion.matches;
-      setStaticMode(quiet);
-      ticker?.toggleAttribute("data-running", inView && !quiet && !document.hidden);
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      sync();
-    });
-    if (ticker) observer.observe(ticker);
+    const conserve = conserveMotion();
+    const sync = () => setStaticMode(conserve || motion.matches);
     motion.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
     sync();
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-    };
+    return () => motion.removeEventListener("change", sync);
   }, []);
   const label = "retro cursor-pointer py-2 text-[9px] text-muted-foreground uppercase hover:text-primary";
   if (!preference) return null;
