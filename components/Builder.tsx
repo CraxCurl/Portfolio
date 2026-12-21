@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { drawBuilder, drawReturn, plans, returnDuration, workTime } from "./builder-art";
-import { bridgeDuration, bridgePose, drawBridge, drawFlowers, giftDuration, giftPose } from "./builder-routines";
+import { bridgeDuration, bridgePose, drawBridge, drawFlowers, giftDuration, giftPose, releaseHeart } from "./builder-routines";
 import { setStevePreference, useStevePreference } from "./steve-preference";
 
 export default function Builder() {
@@ -58,6 +58,7 @@ function ReturningSteve() {
 
 function WalkingSteve() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const heart = useRef<SVGSVGElement>(null);
   const handle = useRef<HTMLButtonElement>(null);
   const bin = useRef<HTMLDivElement>(null);
   const grab = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -103,6 +104,7 @@ function WalkingSteve() {
     const button = handle.current;
     if (!button || !surface || !ctx) return;
 
+    let flight: Animation | undefined;
     let scale = 1;
     let span = 0;
     let phase: "build" | "bridge" | "flowers" | "walk" = "build";
@@ -200,7 +202,16 @@ function WalkingSteve() {
       const gesture = phase === "flowers" ? giftPose(elapsed) : bridge?.gesture;
       if (phase === "build") drawBuilder(ctx, plan, elapsed, 0, false);
       else drawBuilder(ctx, plan, 0, stride, true, false, gesture);
-      if (phase === "flowers") drawFlowers(ctx, elapsed);
+      if (phase === "flowers") {
+        drawFlowers(ctx, elapsed);
+        // Trigger once as the hand reaches full extension.
+        if (elapsed >= 3 && elapsed - dt < 3 && heart.current) {
+          const hand = giftPose(elapsed);
+          const ground = surface.getBoundingClientRect().bottom - 3 * scale;
+          flight = releaseHeart(heart.current, x + direction * (hand.x + 1) * scale,
+            ground + (hand.y - 12) * scale);
+        }
+      }
       ctx.restore();
     };
 
@@ -208,6 +219,7 @@ function WalkingSteve() {
     window.addEventListener("resize", resize);
     request = requestAnimationFrame(frame);
     return () => {
+      flight?.cancel();
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(request);
     };
@@ -215,6 +227,12 @@ function WalkingSteve() {
 
   return (
     <>
+      <svg ref={heart} aria-hidden="true" viewBox="0 0 12 10" shapeRendering="crispEdges"
+        className="pointer-events-none fixed top-0 left-0 z-[103] w-5 opacity-0">
+        <path fill="#871436" d="M1 0h4v1h2V0h4v1h1v4h-1v1h-1v1H9v1H8v1H7v1H5V9H4V8H3V7H2V6H1V5H0V1h1Z" />
+        <path fill="#ff3865" d="M2 1h2v1h4V1h2v1h1v3H9v1H8v1H7v1H5V7H4V6H3V5H1V2h1Z" />
+        <path fill="#fff" d="M2 2h2v1H2Z" />
+      </svg>
       {held && (
         <div aria-hidden="true" className="fixed inset-0 z-[104] cursor-grabbing touch-none bg-black/20 backdrop-blur-sm">
           <div ref={bin}

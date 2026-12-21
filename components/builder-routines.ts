@@ -47,13 +47,23 @@ export function drawFlowers(ctx: CanvasRenderingContext2D, time: number) {
     rect(x - 3, y - 1, 8, 3, color);
     rect(x, y - 1, 2, 2, "#fff2a1");
   });
-  if (time > 2.65 && time < 4.8) {
-    const y = -41 - (time - 2.65) * 6;
-    rect(13, y, 3, 2, "#f42d5b");
-    rect(18, y, 3, 2, "#f42d5b");
-    for (let i = 0; i < 5; i++) rect(12 + i, y + 2 + i, 10 - i * 2, 1, "#f42d5b");
-    rect(14, y + 1, 1, 1, "#fff");
-  }
+}
+
+// The heart needs its own layer to travel beyond the small sprite canvas.
+export function releaseHeart(heart: SVGSVGElement, x: number, y: number) {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const drift = x < window.innerWidth / 2 ? 1 : -1;
+  const sway = Math.min(32, window.innerWidth * .07, x - 11, window.innerWidth - x - 11) * drift;
+  const frames = [0, .1, .28, .52, .76, .92, 1].map((t, i) => {
+    const left = x + (reduced ? 0 : sway * Math.sin(t * 4 * Math.PI));
+    const top = reduced ? y - 12 : y - (y + 12) * t;
+    return {
+      offset: t,
+      transform: `translate3d(${left - 10}px,${top - 10}px,0) scale(${i === 0 ? .5 : 1})`,
+      opacity: i === 0 || t === 1 ? 0 : 1,
+    };
+  });
+  return heart.animate(frames, { duration: reduced ? 900 : 3400, easing: "ease-in-out" });
 }
 
 // The bridge stays in world space while the canvas follows Steve.
