@@ -1,3 +1,4 @@
+import Builder from "./Builder";
 import Link from "next/link";
 import ConsoleNav from "./ConsoleNav";
 import { profile } from "@/lib/data";
@@ -102,10 +103,11 @@ export default function Footer() {
           <ConsoleNav />
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t-4 border-dashed border-foreground pt-8 sm:flex-row sm:items-center sm:justify-between dark:border-ring">
+        <div className="mt-14 flex flex-col gap-4 border-t-4 border-dashed border-foreground pt-8 lg:flex-row sm:items-center sm:justify-between dark:border-ring">
           <p className="retro text-[9px] text-muted-foreground uppercase">
             © {new Date().getFullYear()} {profile.name} · VIT Chennai
           </p>
+          <Builder />
           <p className="retro flex items-center gap-2.5 text-[9px] text-muted-foreground uppercase">
             Built with
             <HeartIcon className="size-3.5 text-accent" />
