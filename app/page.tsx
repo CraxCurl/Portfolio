@@ -1,3 +1,4 @@
+import Activity from "@/components/Activity";
 import Link from "next/link";
 import { ArrowRight, Sparkles, Terminal, Trophy, Cpu, Briefcase, MessageSquare, Play } from "lucide-react";
 import Hero from "@/components/Hero";
@@ -22,6 +23,7 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Title Screen & Character Sheet */}
       <Hero />
+      <Activity />
 
       {/* Mission Select / Hub Grid */}
       <section
