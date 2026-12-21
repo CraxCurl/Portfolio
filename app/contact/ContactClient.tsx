@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, MapPin, Send, Clock } from "lucide-react";
 import { contact, profile } from "@/lib/data";
+import { setStevePreference, useStevePreference } from "@/components/steve-preference";
 import PageHeader from "@/components/PageHeader";
 import ScreenNavigator from "@/components/ScreenNavigator";
 import Reveal from "@/components/Reveal";
@@ -24,6 +25,7 @@ type State =
 const fallbackError = "Something broke on the way out. Please reach out via LinkedIn or email directly.";
 
 export default function ContactClient() {
+  const steve = useStevePreference();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -88,6 +90,16 @@ export default function ContactClient() {
       </PageHeader>
 
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        <div id="steve" className="scroll-mt-24">
+          {steve === "binned" && (
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-5 border-2 border-dashed border-primary bg-card p-5">
+              <p className="text-sm">Steve misses building here.</p>
+              <Button type="button" onClick={() => setStevePreference("on")} className="text-[10px]">
+                Bring back Steve 😢
+              </Button>
+            </div>
+          )}
+        </div>
         {/* Status Banner */}
         <Reveal className="mb-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-2 border-primary bg-primary/10 p-4">
