@@ -137,8 +137,11 @@ export default function RootLayout({
         >
           <TooltipProvider delayDuration={200}>
             <div className="flex min-h-dvh flex-col">
+              <a href="#main-content" className="sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[110] focus:not-sr-only focus:bg-card focus:p-4 focus:text-foreground">
+                Skip to content
+              </a>
               <Nav />
-              <main className="flex-1">{children}</main>
+              <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-24">{children}</main>
               <Footer />
             </div>
           </TooltipProvider>
