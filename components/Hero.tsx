@@ -26,14 +26,11 @@ export default function Hero() {
       className="relative isolate flex min-h-dvh items-center overflow-hidden pt-28 pb-16 sm:pt-32"
     >
       {/* Backdrop */}
-      <div aria-hidden="true" className="pixel-grid absolute inset-0 -z-10 dark:hidden" />
+      <div aria-hidden="true" className="pixel-grid absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent)]"
       />
-      <div aria-hidden="true" className="night-sky absolute inset-0 -z-10 hidden dark:block">
-        <div className="horizon" />
-      </div>
       {blocks.map((block) => (
         <span
           key={block}
@@ -73,7 +70,7 @@ export default function Hero() {
             <span className="mt-2 block text-primary">{profile.titleBottom}</span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-sm dark:text-muted-foreground leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             {profile.tagline}
           </p>
 

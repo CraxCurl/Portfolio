@@ -88,7 +88,8 @@ html.light { color-scheme: light; }
   --destructive-foreground: var(--background);
   --border: #394333;
   --input: #737e61;
-  --ring: var(--olive);
+  --ring: color-mix(in srgb, var(--olive) 70%, var(--primary));
+  --grid-line: var(--input);
   --chart-1: var(--primary);
   --chart-2: var(--secondary);
   --chart-3: var(--olive);
@@ -104,18 +105,9 @@ html.light { color-scheme: light; }
   --sidebar-ring: var(--ring);
 }
 
-.dark header {
-  border-bottom: 1px solid var(--border);
-}
-
 .dark :focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 5px;
-}
-
-.dark .scanlines::after,
-.dark .crt-vignette::before {
-  display: none;
 }
 
 @theme inline {
@@ -243,7 +235,7 @@ html.light { color-scheme: light; }
   text-shadow: 3px 3px 0 var(--foreground);
 }
 .dark .text-pixel {
-  text-shadow: 3px 4px 0 var(--olive);
+  text-shadow: 3px 3px 0 var(--olive);
 }
 
 /* Notched corners, cut on the pixel grid. */
@@ -295,8 +287,8 @@ html.light { color-scheme: light; }
 /* The dotted-grid backdrop, aligned to a 32px pixel grid. */
 .pixel-grid {
   background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line, var(--border)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line, var(--border)) 1px, transparent 1px);
   background-size: 32px 32px;
   opacity: 0.35;
 }
@@ -387,24 +379,4 @@ html.light { color-scheme: light; }
   .crt-vignette::before {
     display: none;
   }
-}
-
-/* A static perspective floor leaves the moving elements under visitor control. */
-.night-sky {
-  background: var(--background);
-  perspective: 340px;
-  overflow: hidden;
-}
-
-.horizon {
-  position: absolute;
-  inset: auto -75% 0;
-  height: 26%;
-  background-image: linear-gradient(var(--olive) 1px, transparent 1px),
-    linear-gradient(90deg, var(--olive) 1px, transparent 1px);
-  opacity: .6;
-  background-size: 66px 30px;
-  transform-origin: top;
-  transform: rotateX(54deg);
-  mask-image: linear-gradient(transparent, black 50%, transparent);
 }
