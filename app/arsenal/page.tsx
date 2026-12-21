@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ArsenalClient from "./ArsenalClient";
 import { profile } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Arsenal | AI & Full Stack Developer Skills",
-  description: `Tech stack, multi agent AI frameworks, web engineering tools, and systems capabilities for ${profile.name}.`,
-};
+const description = `Tech stack, multi agent AI frameworks, web engineering tools, and systems capabilities for ${profile.name}.`;
+const title = "Technical Skills and Tools";
+
+export const metadata = pageMetadata("/arsenal", title, description);
 
 export default function ArsenalPage() {
   return <ArsenalClient />;

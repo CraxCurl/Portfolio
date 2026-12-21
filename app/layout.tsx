@@ -23,7 +23,7 @@ const body = Geist_Mono({
 
 const siteTitle = "Vinayak Tripathi | AI & Full Stack Developer at VIT Chennai";
 const siteDescription =
-  "Portfolio of Vinayak Tripathi, CSE (AI & Robotics) undergraduate at VIT Chennai. Building multi agent AI systems, accessible web tools, and IoT solutions.";
+  "Portfolio of Vinayak Tripathi, CSE (AI & Robotics) undergraduate at VIT Chennai. Building multi-agent AI systems, accessible web tools, and IoT solutions.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yourthera.xyz"),
@@ -53,20 +53,11 @@ export const metadata: Metadata = {
     siteName: "Vinayak Tripathi | Portfolio",
     title: siteTitle,
     description: siteDescription,
-    images: [
-      {
-        url: "/avatar.jpg",
-        width: 400,
-        height: 400,
-        alt: "Vinayak Tripathi",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/avatar.jpg"],
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
@@ -87,7 +78,7 @@ const jsonLd = {
       url: "https://yourthera.xyz",
       image: "https://yourthera.xyz/avatar.jpg",
       jobTitle: "AI & Full Stack Developer",
-      alumniOf: {
+      affiliation: {
         "@type": "CollegeOrUniversity",
         name: "Vellore Institute of Technology Chennai",
       },
@@ -103,6 +94,7 @@ const jsonLd = {
       sameAs: [
         profile.links.github,
         profile.links.linkedin,
+        profile.links.leetcode,
       ],
     },
     {
