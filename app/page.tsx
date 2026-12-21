@@ -1,6 +1,6 @@
 import Activity from "@/components/Activity";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Terminal, Trophy, Cpu, Briefcase, MessageSquare, Play } from "lucide-react";
+import { Mail, ArrowRight, Sparkles, Terminal, Trophy, Cpu, Briefcase, MessageSquare, Play } from "lucide-react";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import { featuredProject, profile, projects, sections } from "@/lib/data";
@@ -193,28 +193,28 @@ export default function Home() {
       </section>
 
       {/* Ready to Join Banner */}
-      <section className="border-t-4 border-foreground bg-primary py-16 text-primary-foreground dark:border-ring">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-5 text-center sm:px-8 md:flex-row md:text-left">
+      <section className="border-t-4 border-foreground bg-emerald-800 py-16 text-white dark:bg-emerald-950 dark:border-ring">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-5 text-center sm:px-8 lg:flex-row lg:text-left">
           <div>
             <p className="retro text-[10px] uppercase opacity-90">
               Player 2 Join Ready
             </p>
             <h2 className="retro mt-2 text-xl font-bold uppercase sm:text-2xl">
-              Let us Build The Next Big Thing
+              Let’s build together
             </h2>
-            <p className="mt-2 max-w-lg text-sm text-primary-foreground/80">
+            <p className="mt-2 max-w-lg text-sm text-white">
               Open to internships, AI/web engineering collaborations, and hackathon teams.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="grid w-full max-w-xs shrink-0 gap-6 px-2">
             <Button
               asChild
               size="lg"
-              className="bg-background text-foreground hover:bg-card text-[10px]"
+              className="h-11 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
             >
               <Link href="/contact">
-                Press Start / Contact
+                Contact me
                 <ArrowRight className="ml-2 size-3.5" />
               </Link>
             </Button>
@@ -222,9 +222,10 @@ export default function Home() {
               asChild
               size="lg"
               variant="outline"
-              className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10 text-[10px]"
+              className="h-11 bg-white text-slate-950 hover:bg-emerald-100 hover:text-slate-950 dark:bg-white dark:hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
             >
               <a href={`mailto:${profile.email}`}>
+                <Mail aria-hidden="true" className="mr-2 size-4" />
                 Direct Email
               </a>
             </Button>
