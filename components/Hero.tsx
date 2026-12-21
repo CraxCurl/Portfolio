@@ -26,11 +26,14 @@ export default function Hero() {
       className="relative isolate flex min-h-dvh items-center overflow-hidden pt-28 pb-16 sm:pt-32"
     >
       {/* Backdrop */}
-      <div aria-hidden="true" className="pixel-grid absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="pixel-grid absolute inset-0 -z-10 dark:hidden" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent)]"
       />
+      <div aria-hidden="true" className="night-sky absolute inset-0 -z-10 hidden dark:block">
+        <div className="horizon" />
+      </div>
       {blocks.map((block) => (
         <span
           key={block}
@@ -42,7 +45,7 @@ export default function Hero() {
         />
       ))}
 
-      <div className="mx-auto grid w-full max-w-6xl gap-16 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12 lg:pb-10">
+      <div className="mx-auto grid w-full max-w-6xl gap-16 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12 lg:pb-14">
         {/* Title screen */}
         <div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -70,7 +73,7 @@ export default function Hero() {
             <span className="mt-2 block text-primary">{profile.titleBottom}</span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-8 max-w-xl text-sm dark:text-slate-200 leading-relaxed text-muted-foreground sm:text-base">
             {profile.tagline}
           </p>
 

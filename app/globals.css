@@ -397,3 +397,38 @@ html.light { color-scheme: light; }
     display: none;
   }
 }
+
+/* A static perspective floor leaves the moving elements under visitor control. */
+.night-sky {
+  background:
+    radial-gradient(ellipse at 74% 46%, #6736b95c, transparent 43%),
+    radial-gradient(ellipse at 20% 90%, #0d8cb33b, transparent 50%),
+    linear-gradient(#080b19, #111534 72%, #080b19);
+  perspective: 340px;
+  overflow: hidden;
+}
+
+.night-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#c4cfff9c 1px, transparent 1.5px),
+    radial-gradient(#5ce9ff7a 1px, transparent 1.5px),
+    radial-gradient(#ff90c066 1px, transparent 1.5px);
+  background-size: 137px 113px, 197px 173px, 269px 211px;
+  background-position: 14px 38px, 49px 57px, 121px 0;
+  mask-image: linear-gradient(to bottom, black, #0005 60%, transparent);
+}
+
+.horizon {
+  position: absolute;
+  inset: auto -75% 0;
+  height: 26%;
+  background-image: linear-gradient(#9772ff55 1px, transparent 1px),
+    linear-gradient(90deg, #5aeaff42 1px, transparent 1px);
+  background-size: 66px 30px;
+  transform-origin: top;
+  transform: rotateX(54deg);
+  mask-image: linear-gradient(transparent, black 50%, transparent);
+}
