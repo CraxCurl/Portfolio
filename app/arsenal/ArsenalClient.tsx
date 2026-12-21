@@ -68,6 +68,7 @@ export default function ArsenalClient() {
             <div className="relative w-full max-w-md">
               <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
+                aria-label="Search skills"
                 placeholder="Search skills (e.g. Python, React, WebSockets)..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -91,6 +92,9 @@ export default function ArsenalClient() {
         {/* If user is searching, show all matched skills in a flat or grouped view */}
         {hasSearch ? (
           <div className="flex flex-col gap-8">
+            {filteredGroups.every(group => group.skills.length === 0) && (
+              <p role="status">No skills found. Try another term or clear the search.</p>
+            )}
             {filteredGroups.map((group, groupIndex) => {
               if (group.skills.length === 0) return null;
               const Icon = icons[group.icon];
@@ -104,7 +108,7 @@ export default function ArsenalClient() {
                       </span>
                       <h3 className="retro text-xs font-bold uppercase">{group.title}</h3>
                       <Badge variant="outline" className="ml-auto text-[8px]">
-                        {group.skills.length} Matches
+                        Matches ({group.skills.length})
                       </Badge>
                     </div>
 
