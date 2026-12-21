@@ -10,7 +10,7 @@
  *
  *  8bitcn wraps shadcn/ui, so the whole kit is driven by the standard
  *  shadcn variable set. The palette here is a CRT arcade cabinet:
- *  phosphor green on near-black in the dark, ink-on-paper in the light.
+ *  cyan and violet on midnight blue in the dark, ink-on-paper in the light.
  *
  *  `--ring` matters more than usual — every 8bitcn component draws its
  *  pixel border with `border-foreground dark:border-ring`, so in dark
@@ -64,50 +64,67 @@
   --sidebar-ring: oklch(0.216 0.031 265.8);
 }
 
+html.light { color-scheme: light; }
+
 .dark {
-  --background: oklch(0.164 0.024 274.6);
-  --foreground: oklch(0.938 0.036 145.7);
+  color-scheme: dark;
+  --background: #080b19;
+  --foreground: #f3f6ff;
+  --card: #121a32;
+  --card-foreground: var(--foreground);
+  --popover: #182343;
+  --popover-foreground: var(--foreground);
+  --primary: #5ce9ff;
+  --primary-foreground: #041525;
+  --secondary: #be9dff;
+  --secondary-foreground: #190b33;
+  --accent: #ff90c0;
+  --accent-foreground: #300d24;
+  --muted: #1c2747;
+  --muted-foreground: #b0c1df;
+  --destructive: #ff8e8c;
+  --destructive-foreground: #260b12;
+  --border: #35486b;
+  --input: #647ca5;
+  --ring: #546f9f;
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: var(--accent);
+  --chart-4: #ffcf66;
+  --chart-5: #78f5be;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
 
-  --card: oklch(0.216 0.031 273.5);
-  --card-foreground: oklch(0.938 0.036 145.7);
+.dark body {
+  background-image: radial-gradient(ellipse at 85% 0%, #38257755, transparent 56%),
+    radial-gradient(ellipse at 0 70%, #10375855, transparent 50%);
+  background-attachment: fixed;
+}
 
-  --popover: oklch(0.216 0.031 273.5);
-  --popover-foreground: oklch(0.938 0.036 145.7);
+.dark [data-slot="card"] {
+  background-image: linear-gradient(135deg, #23335980, transparent 65%);
+}
 
-  --primary: oklch(0.824 0.207 148.6);
-  --primary-foreground: oklch(0.164 0.024 274.6);
+.dark header {
+  box-shadow: 0 8px 32px #03051b66;
+  border-bottom: 1px solid var(--border);
+}
 
-  --secondary: oklch(0.646 0.238 302.1);
-  --secondary-foreground: oklch(0.985 0.012 92.5);
+.dark :focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 5px;
+}
 
-  --muted: oklch(0.271 0.037 273.1);
-  --muted-foreground: oklch(0.727 0.036 265.4);
-
-  --accent: oklch(0.727 0.221 4.8);
-  --accent-foreground: oklch(0.164 0.024 274.6);
-
-  --destructive: oklch(0.652 0.231 27.4);
-  --destructive-foreground: oklch(0.985 0.012 92.5);
-
-  --border: oklch(0.371 0.045 272.4);
-  --input: oklch(0.371 0.045 272.4);
-  /* Bright on purpose: this is the pixel-border colour in dark mode. */
-  --ring: oklch(0.879 0.056 148.2);
-
-  --chart-1: oklch(0.824 0.207 148.6);
-  --chart-2: oklch(0.646 0.238 302.1);
-  --chart-3: oklch(0.727 0.221 4.8);
-  --chart-4: oklch(0.796 0.162 79.4);
-  --chart-5: oklch(0.652 0.231 27.4);
-
-  --sidebar: oklch(0.216 0.031 273.5);
-  --sidebar-foreground: oklch(0.938 0.036 145.7);
-  --sidebar-primary: oklch(0.824 0.207 148.6);
-  --sidebar-primary-foreground: oklch(0.164 0.024 274.6);
-  --sidebar-accent: oklch(0.271 0.037 273.1);
-  --sidebar-accent-foreground: oklch(0.938 0.036 145.7);
-  --sidebar-border: oklch(0.371 0.045 272.4);
-  --sidebar-ring: oklch(0.879 0.056 148.2);
+.dark .scanlines::after,
+.dark .crt-vignette::before {
+  display: none;
 }
 
 @theme inline {
@@ -235,7 +252,7 @@
   text-shadow: 3px 3px 0 var(--foreground);
 }
 .dark .text-pixel {
-  text-shadow: 3px 3px 0 oklch(0.164 0.024 274.6);
+  text-shadow: 3px 4px 0 #302364, 0 0 26px #6d9fff38;
 }
 
 /* Notched corners, cut on the pixel grid. */
@@ -270,15 +287,6 @@
   );
   mix-blend-mode: multiply;
 }
-.dark .scanlines::after {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 2px,
-    rgba(0, 0, 0, 0.07) 2px 4px
-  );
-  mix-blend-mode: normal;
-}
-
 /* Tube vignette — darkens the corners like a curved screen. */
 .crt-vignette::before {
   content: "";

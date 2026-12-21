@@ -21,7 +21,9 @@ export function RetroModeSwitcher({ className }: RetroModeSwitcherProps) {
   return (
     <Button
       variant="ghost"
-      className="group/toggle h-8 w-8 px-0"
+      aria-label="Toggle theme"
+      title="Toggle theme (D)"
+      className="group/toggle h-10 w-10 cursor-pointer bg-muted px-0 text-foreground dark:text-amber-300 dark:hover:text-background"
       onClick={toggleTheme}
     >
       <svg

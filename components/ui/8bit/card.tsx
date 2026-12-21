@@ -36,7 +36,7 @@ function Card({ className, font, ...props }: BitCardProps) {
   return (
     <div
       className={cn(
-        "relative bg-card text-card-foreground border-y-6 border-foreground dark:border-ring p-0!",
+        "relative bg-card text-card-foreground border-y-6 border-foreground dark:border-border dark:border-y-2 dark:shadow-[5px_6px_0_#050918] p-0!",
         className
       )}
     >
@@ -50,7 +50,7 @@ function Card({ className, font, ...props }: BitCardProps) {
       />
 
       <div
-        className={cn("absolute inset-0 border-x-6 -mx-1.5 border-inherit pointer-events-none")}
+        className={cn("absolute inset-0 border-x-6 -mx-1.5 dark:border-x-2 dark:-mx-0.5 border-inherit pointer-events-none")}
         aria-hidden="true"
       />
     </div>

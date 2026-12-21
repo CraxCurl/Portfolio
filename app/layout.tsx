@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2efe2",
+  colorScheme: "dark light",
 };
 
 const jsonLd = {
@@ -131,7 +131,7 @@ export default function RootLayout({
       <body className="scanlines crt-vignette min-h-dvh font-sans">
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >

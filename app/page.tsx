@@ -74,7 +74,7 @@ export default function Home() {
                       <CardContent className="flex h-full flex-col justify-between gap-6">
                         <div>
                           <div className="flex items-center justify-between gap-4">
-                            <span className="flex size-10 items-center justify-center bg-foreground text-background transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:bg-ring dark:text-background">
+                            <span className="flex size-10 items-center justify-center bg-foreground text-background transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:bg-primary dark:text-primary-foreground">
                               <Icon className="size-5" aria-hidden="true" />
                             </span>
                             <Badge variant="secondary" className="retro text-[8px] uppercase">
@@ -193,7 +193,7 @@ export default function Home() {
       </section>
 
       {/* Ready to Join Banner */}
-      <section className="border-t-4 border-foreground bg-emerald-800 py-16 text-white dark:bg-emerald-950 dark:border-ring">
+      <section className="border-t-4 border-foreground bg-emerald-800 py-16 text-white dark:bg-linear-to-r dark:from-indigo-950 dark:via-[#1b2150] dark:to-[#092943] dark:border-ring">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-5 text-center sm:px-8 lg:flex-row lg:text-left">
           <div>
             <p className="retro text-[10px] uppercase opacity-90">
@@ -222,7 +222,7 @@ export default function Home() {
               asChild
               size="lg"
               variant="outline"
-              className="h-11 bg-white text-slate-950 hover:bg-emerald-100 hover:text-slate-950 dark:bg-white dark:hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
+              className="h-11 bg-white text-slate-950 hover:bg-emerald-100 hover:text-slate-950 dark:bg-white dark:text-slate-950 dark:hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
             >
               <a href={`mailto:${profile.email}`}>
                 <Mail aria-hidden="true" className="mr-2 size-4" />
