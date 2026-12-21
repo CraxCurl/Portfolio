@@ -13,15 +13,14 @@ export const profile = {
   role: "AI & Full Stack Developer",
   location: "Chennai, Tamil Nadu, India",
   // Hero: arcade title screen
-  welcome: "WELCOME TO",
-  titleTop: "AN ENGINEERED",
-  titleBottom: "JOURNEY",
+  titleTop: "VINAYAK",
+  titleBottom: "TRIPATHI",
   /** Arcade flavour text. */
   player: "PLAYER 01",
   pressStart: "PRESS START",
   insertCoin: "INSERT COIN TO CONTINUE",
   tagline:
-    "CSE (AI & Robotics) undergrad at VIT Chennai, building multi agent AI systems, accessible web tools, and IoT that solves problems people actually have.",
+    "I study AI and robotics at VIT Chennai. I build tools that help people navigate the web, multiplayer games for campus events and connected safety devices.",
   // Links. `email` is the public address shown on the page; the address the
   // contact form actually delivers to lives in `CONTACT_TO_EMAIL`.
   email: "vinayak02tripathi2006@gmail.com",

@@ -1,7 +1,8 @@
 import Link from "next/link";
+import TechCube from "./TechCube";
 import { ArrowRight } from "lucide-react";
 
-import { profile, skillGroups, stats } from "@/lib/data";
+import { profile, stats } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { GithubIcon, LinkedinIcon } from "@/components/PixelIcon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/8bit/avatar";
@@ -9,30 +10,6 @@ import { Badge } from "@/components/ui/8bit/badge";
 import { Button } from "@/components/ui/8bit/button";
 import { Card, CardContent } from "@/components/ui/8bit/card";
 import { Kbd } from "@/components/ui/8bit/kbd";
-import HealthBar from "@/components/ui/8bit/health-bar";
-import ManaBar from "@/components/ui/8bit/mana-bar";
-import XpBar from "@/components/ui/8bit/xp-bar";
-import { Progress } from "@/components/ui/8bit/progress";
-
-/** Group averages, so the character sheet is derived from the real skill table. */
-const meters = skillGroups.map((group) => ({
-  title: group.title,
-  value: Math.round(
-    group.skills.reduce((sum, skill) => sum + skill.level, 0) /
-      group.skills.length,
-  ),
-}));
-
-/** Four bars, four colours: the kit ships three themed ones plus the plain Progress. */
-function Meter({ index, value }: { index: number; value: number }) {
-  const common = { value, variant: "retro" as const, className: "h-3" };
-
-  if (index === 0) return <HealthBar {...common} />;
-  if (index === 1) return <ManaBar {...common} />;
-  if (index === 2) return <XpBar {...common} />;
-  return <Progress {...common} progressBg="bg-primary" />;
-}
-
 /** Purely decorative sprites, only shown once the viewport has real gutters. */
 const blocks = [
   "left-[1.5%] top-[22%] size-4 bg-primary",
@@ -65,7 +42,7 @@ export default function Hero() {
         />
       ))}
 
-      <div className="mx-auto grid w-full max-w-6xl gap-16 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12">
+      <div className="mx-auto grid w-full max-w-6xl gap-16 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12 lg:pb-10">
         {/* Title screen */}
         <div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -82,16 +59,13 @@ export default function Hero() {
           </div>
 
           <p className="retro mt-8 text-xs text-muted-foreground uppercase sm:text-sm">
-            {profile.welcome}
+            {profile.role}
           </p>
 
           <h1
             id="home-heading"
-            className="retro text-pixel mt-4 text-2xl leading-[1.35] text-foreground sm:text-4xl lg:text-[2.6rem]"
+            className="retro text-pixel mt-4 text-2xl leading-[1.35] text-foreground sm:text-4xl lg:text-[3.6rem]"
           >
-            <span className="sr-only">
-              Vinayak Tripathi | AI &amp; Full Stack Developer at VIT Chennai |{" "}
-            </span>
             <span className="block">{profile.titleTop}</span>
             <span className="mt-2 block text-primary">{profile.titleBottom}</span>
           </h1>
@@ -109,7 +83,7 @@ export default function Hero() {
             </Button>
 
             <Button asChild size="lg" variant="outline" className="text-[10px]">
-              <Link href="/contact">Press start</Link>
+              <a href="/Vinayak-Tripathi-Resume.pdf" download>Resume ↓</a>
             </Button>
 
             <div className="flex items-center gap-4">
@@ -174,23 +148,7 @@ export default function Hero() {
                 </Badge>
               </div>
 
-              <dl className="flex flex-col gap-5">
-                {meters.map((meter, index) => (
-                  <div key={meter.title} className="px-1">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <dt className="text-[9px] text-muted-foreground uppercase">
-                        {meter.title}
-                      </dt>
-                      <dd className="text-[9px] text-foreground">
-                        {meter.value}
-                      </dd>
-                    </div>
-                    <div className="mt-2.5">
-                      <Meter index={index} value={meter.value} />
-                    </div>
-                  </div>
-                ))}
-              </dl>
+              <TechCube />
             </CardContent>
           </Card>
         </div>

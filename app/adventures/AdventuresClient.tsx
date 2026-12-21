@@ -165,7 +165,7 @@ export default function AdventuresClient() {
           placeholder="Search projects or tech (Python, React, ESP32...)"
           value={query} onChange={event => setQuery(event.target.value)} />
         <p role="status" className="mb-4 text-sm">
-          {filteredProjects.length ? `${filteredProjects.length} matching projects` : "No matches. Try another technology or category."}
+          {filteredProjects.length ? `Matching projects: ${filteredProjects.length}` : "No matches. Try another technology or category."}
         </p>
         <Reveal className="mb-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-border pb-5">
