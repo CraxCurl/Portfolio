@@ -124,9 +124,10 @@ export default function JourneyClient() {
                   </span>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-5">
                   <Button
                     size="sm"
+                    aria-pressed={filter === "all"}
                     variant={filter === "all" ? "default" : "outline"}
                     onClick={() => setFilter("all")}
                     className="h-7 text-[8px] uppercase"
@@ -135,6 +136,7 @@ export default function JourneyClient() {
                   </Button>
                   <Button
                     size="sm"
+                    aria-pressed={filter === "work"}
                     variant={filter === "work" ? "default" : "outline"}
                     onClick={() => setFilter("work")}
                     className="h-7 text-[8px] uppercase"
@@ -143,6 +145,7 @@ export default function JourneyClient() {
                   </Button>
                   <Button
                     size="sm"
+                    aria-pressed={filter === "education"}
                     variant={filter === "education" ? "default" : "outline"}
                     onClick={() => setFilter("education")}
                     className="h-7 text-[8px] uppercase"
