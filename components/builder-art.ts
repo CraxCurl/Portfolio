@@ -28,7 +28,7 @@ export const workTime = (plan: Block[]) => plan.length * beat * 2 + admire;
 
 export function drawBuilder(
   ctx: CanvasRenderingContext2D, plan: Block[], elapsed: number,
-  stride: number, walking: boolean, clock: number,
+  stride: number, walking: boolean,
 ) {
   function rect(x: number, y: number, w: number, h: number, color: string) {
     ctx.fillStyle = color;
@@ -79,7 +79,7 @@ export function drawBuilder(
   const ty = -12 - target[1] * 11;
   const swing = working ? Math.sin(Math.PI * Math.min(1, phase / impact)) : 0;
   const reach = working ? Math.max(0, 1 - Math.abs(phase - impact) * 4) : 0;
-  const bob = walking ? -Math.abs(Math.sin(stride)) * 2 : reach * 2;
+  const bob = walking ? -Math.abs(stride) * 2 : reach * 2;
   const x = working ? reach * 2 : 0;
   const y = Math.round(bob);
 
@@ -88,43 +88,30 @@ export function drawBuilder(
     brick(18 + column * 11, -12 - row * 11, color);
   }
 
-  rect(-10, -1, 21, 2, "#10162145");
-  const walk = walking ? Math.sin(stride) : 0;
+  rect(-7, -1, 14, 2, "#10162145");
   for (const side of [1, -1]) {
-    const foot = side * (2 + walk * 5);
-    const lift = walking ? Math.min(0, side * Math.cos(stride) * 3) : 0;
-    rod(-side, -15 + y, foot, -4 + lift, 6, side === 1 ? "#2c297d" : pants);
+    const foot = side * stride * 6;
+    const lift = -Math.max(0, side * stride) * 2;
+    rod(0, -15 + y, foot, -4 + lift, 6, side === 1 ? "#2c297d" : pants);
     rect(foot - 3, -4 + lift, 7, 4, "#393941");
     rect(foot - 3, -4 + lift, 7, 1, "#60616a");
   }
 
-  // Far arm, short sleeves and the stepped hem of the shirt.
-  rod(x + 4, y - 25, x + 6 + walk * 6, y - 14, 5, "#925b44");
-  rect(x - 6, y - 29, 12, 15, "#087e89");
-  rect(x - 3, y - 29, 10, 15, shirt);
-  rect(x + 3, y - 15, 4, 3, shirt);
-  rect(x + 2, y - 27, 3, 2, "#119b9e");
-  rect(x + 1, y - 21, 1, 5, "#0aa6a1");
-  rect(x + 5, y - 23, 1, 4, "#22c9c5");
+  // Side profile: the near arm covers the torso when standing still.
+  rod(x, y - 25, x + stride * 6, y - 14, 5, "#925b44");
+  rect(x - 3, y - 29, 7, 15, shirt);
+  rect(x - 3, y - 22, 2, 8, "#087e89");
+  rect(x + 2, y - 16, 2, 3, "#119b9e");
 
-  // Three-quarter pixel portrait adapted from the supplied Steve reference.
   const head = y + (!working && !walking ? -1 : 0);
-  rect(x - 7, head - 42, 15, 14, hair);
+  rect(x - 7, head - 42, 14, 14, hair);
   rect(x - 7, head - 41, 4, 11, "#291d14");
-  rect(x - 5, head - 34, 3, 4, "#965e45");
-  rect(x - 3, head - 39, 11, 10, skin);
-  rect(x - 3, head - 39, 2, 2, hair);
-  rect(x + 7, head - 39, 1, 2, hair);
-  rect(x, head - 38, 3, 2, "#c69072");
-  if (clock % 3.6 > .13) {
-    for (const dx of [-2, 5]) {
-      rect(x + dx, head - 35, 3, 2, "#fff8ef");
-      rect(x + dx + (dx < 0 ? 2 : 0), head - 35, 1, 2, "#544691");
-    }
-  }
-  rect(x + 2, head - 33, 3, 2, "#81452e");
-  rect(x, head - 31, 7, 3, "#502c20");
-  rect(x + 2, head - 31, 3, 1, "#aa624c");
+  rect(x - 3, head - 40, 6, 2, "#432f1c");
+  rect(x + 4, head - 36, 3, 8, skin);
+  rect(x - 2, head - 34, 4, 6, "#a26d50");
+  rect(x, head - 32, 6, 4, skin);
+  rect(x - 2, head - 33, 2, 2, "#86543e");
+  rect(x + 5, head - 30, 2, 2, "#79452e");
 
   function rod(ax: number, ay: number, bx: number, by: number, size: number, color: string) {
     const steps = Math.ceil(Math.hypot(bx - ax, by - ay)) || 1;
@@ -133,15 +120,15 @@ export function drawBuilder(
         ay + (by - ay) * i / steps - (size >> 1), size, size, color);
     }
   }
-  const handX = x - 3 - walk * 6 + (working ? 10 + reach * 5 - swing * 4 : 0);
+  const handX = x - stride * 6 + (working ? 8 + reach * 5 - swing * 3 : 0);
   const handY = y - 15 - swing * 14 + reach * (ty + 19) * .45;
-  rod(x - 4, y - 25, handX, handY, 6, "#955b40");
-  rod(x - 3, y - 25, handX + 1, handY, 4, skin);
-  rod(x - 4, y - 26, x - 4 + (handX - x + 4) * .25,
+  rod(x, y - 25, handX, handY, 6, "#955b40");
+  rod(x + 1, y - 25, handX + 1, handY, 4, skin);
+  rod(x, y - 26, x + (handX - x) * .25,
     y - 26 + (handY - y + 26) * .25, 7, shirt);
   if (breaking && working) {
     // The pick swings up, then follows the targeted block as it breaks.
-    const angle = -.8 - swing * 1.4 + reach * (Math.atan2(ty + 5 - handY, tx - handX) + .8);
+    const angle = -.8 - swing * .95 + reach * (Math.atan2(ty + 5 - handY, tx - handX) + .8);
     // Toss the pick at distant targets without stretching the handle.
     const length = 13 + reach * (Math.hypot(tx - handX, ty + 5 - handY) - 13);
     const hx = handX + Math.cos(angle) * length;
