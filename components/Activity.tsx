@@ -44,7 +44,7 @@ export default async function Activity() {
           {graph ? <>
             <p className="my-3 text-sm">{graph.total ? `${graph.total} contributions` : "Contribution activity"} in the last year</p>
             <div className="overflow-x-auto" dir="rtl" tabIndex={0} aria-label="Scroll to see earlier months">
-              <div dir="ltr" className="grid min-w-[630px] grid-flow-col grid-rows-[20px_repeat(7,1fr)] gap-[3px]">
+              <div dir="ltr" className="grid min-w-[630px] auto-cols-fr grid-flow-col grid-rows-[20px_repeat(7,1fr)] gap-[3px]">
                 {graph.days.map(({ date, level }, index) => {
                   const day = new Date(date);
                   const row = day.getUTCDay() + 2;
@@ -52,7 +52,7 @@ export default async function Activity() {
                   return <div key={date} title={`${date} · Activity level ${level}/4`}
                     className="relative aspect-square rounded-[2px]"
                     style={{ gridColumn: column, gridRow: row, background: shades[level] }}>
-                    {row === 2 && day.getUTCDate() <= 7 && index < graph.days.length - 18 &&
+                    {row === 2 && day.getUTCDate() <= 7 && column <= Math.ceil((graph.offset + graph.days.length) / 7) - 2 &&
                       <span className="absolute bottom-full pb-0.5 text-[10px] text-slate-300">
                         {day.toLocaleString("en", { month: "short", timeZone: "UTC" })}
                       </span>}
@@ -68,6 +68,7 @@ export default async function Activity() {
         <div className="border-t border-slate-700 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
           <a href={profile.links.leetcode} className="retro text-xs text-amber-300 hover:underline">LeetCode ↗</a>
           <p className="my-3 text-sm">Vinayak_tripathi</p>
+          {!solved && <p className="text-sm">Open LeetCode to see current problem totals.</p>}
           {solved?.map(({difficulty, count}) => (
             <div className="flex justify-between py-1 text-sm" key={difficulty}>
               <span>{difficulty === "All" ? "Problems solved" : difficulty}</span><strong>{count}</strong>
