@@ -48,8 +48,11 @@ export default function Footer() {
   return (
     <footer className="border-t-4 border-foreground bg-card/50 dark:border-ring">
       {/* Ticker */}
-      <div className="overflow-hidden border-b-4 border-foreground bg-primary py-3 dark:border-ring">
-        <div className="flex w-max animate-pixel-marquee">
+      <div className="relative overflow-hidden border-b-4 border-foreground bg-primary py-3 dark:border-ring">
+        <input id="pause-ticker" type="checkbox" className="peer sr-only motion-reduce:hidden" aria-label="Pause footer ticker" />
+        <label htmlFor="pause-ticker" aria-hidden="true"
+          className="absolute inset-y-0 right-0 z-10 grid w-11 cursor-pointer place-items-center bg-foreground text-background before:content-['Ⅱ'] peer-checked:before:content-['▶'] peer-focus-visible:ring-4 peer-focus-visible:ring-inset peer-focus-visible:ring-amber-400 motion-reduce:hidden" />
+        <div className="flex w-max animate-pixel-marquee peer-checked:[animation-play-state:paused]">
           <TickerTrack />
           <TickerTrack isDuplicate />
         </div>
