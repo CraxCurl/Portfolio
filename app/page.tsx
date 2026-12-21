@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles, Terminal, Trophy, Cpu, Briefcase, MessageSquare, Play } from "lucide-react";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
-import { featuredProject, profile, sections } from "@/lib/data";
+import { featuredProject, profile, projects, sections } from "@/lib/data";
 import { Badge } from "@/components/ui/8bit/badge";
 import { Button } from "@/components/ui/8bit/button";
 import { Card, CardContent } from "@/components/ui/8bit/card";
@@ -127,7 +127,7 @@ export default function Home() {
 
               <Button asChild variant="outline" size="sm" className="text-[9px]">
                 <Link href="/adventures">
-                  All 12 Builds
+                  All {projects.length} Builds
                   <ArrowRight className="ml-1.5 size-3" />
                 </Link>
               </Button>

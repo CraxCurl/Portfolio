@@ -130,9 +130,12 @@ function ProjectDialog({
 export default function AdventuresClient() {
   const [selectedCategory, setSelectedCategory] = useState<"all" | ProjectCategory>("all");
 
+  const [query, setQuery] = useState("");
+  const search = query.trim().toLowerCase();
   const filteredProjects = projects.filter((project) => {
-    if (selectedCategory === "all") return true;
-    return project.category === selectedCategory;
+    const matches = [project.name, project.tagline, ...project.stack]
+      .some(value => value.toLowerCase().includes(search));
+    return matches && (selectedCategory === "all" || project.category === selectedCategory);
   });
 
   return (
@@ -141,23 +144,29 @@ export default function AdventuresClient() {
         screenTag="SAVE SLOTS // SCREEN 04"
         title="The Save Slots"
         subtitle="Adventures: Shipped AI & Full Stack Projects"
-        lead="Twelve builds spanning multi agent AI copilots, real time WebSockets, IoT SOS, and interactive platforms. 9 are live and testable."
-        badge={`${projects.length} Shipped Projects`}
+        lead="Search my projects by name or technology, from AI assistants to ESP32 safety devices."
+        badge={`${projects.length} Projects`}
         accentColor="text-accent"
       >
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="retro text-[8px] uppercase">
             <Sparkles className="mr-1 size-2.5" />
-            9 Live Deployments
+            {projects.filter(project => project.live).length} Demo Links
           </Badge>
           <Badge variant="secondary" className="retro text-[8px] uppercase">
-            Full Open Source
+            GitHub Repositories
           </Badge>
         </div>
       </PageHeader>
 
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        {/* Category Filter Pills */}
+        <input type="search" aria-label="Search projects by name or technology"
+          className="mb-5 w-full border-2 border-foreground bg-card p-3 text-sm focus:outline-primary"
+          placeholder="Search projects or tech (Python, React, ESP32...)"
+          value={query} onChange={event => setQuery(event.target.value)} />
+        <p role="status" className="mb-4 text-sm">
+          {filteredProjects.length ? `${filteredProjects.length} matching projects` : "No matches. Try another technology or category."}
+        </p>
         <Reveal className="mb-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-border pb-5">
             <div className="flex items-center gap-2">
@@ -213,7 +222,7 @@ export default function AdventuresClient() {
         </Reveal>
 
         {/* Featured Save Slot Banner (When on All) */}
-        {selectedCategory === "all" && (
+        {selectedCategory === "all" && !search && (
           <Reveal className="mb-14">
             <Card
               font="normal"
@@ -284,7 +293,7 @@ export default function AdventuresClient() {
 
         {/* Project Cards Grid */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => {
+          {filteredProjects.filter(project => search || selectedCategory !== "all" || project !== featuredProject).map((project) => {
             const index = projects.indexOf(project);
             const accent = accents[project.accent];
 

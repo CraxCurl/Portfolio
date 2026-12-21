@@ -27,6 +27,7 @@ export const profile = {
   email: "vinayak02tripathi2006@gmail.com",
   links: {
     github: "https://github.com/CraxCurl",
+    leetcode: "https://leetcode.com/u/Vinayak_tripathi/",
     linkedin: "https://www.linkedin.com/in/vinayak-trip/",
   },
   avatar: "/avatar.jpg",
@@ -77,7 +78,7 @@ export const sections: SectionMeta[] = [
     href: "/arsenal",
     tag: "TECH // 03",
     summary: "Multi agent AI, full stack MERN, Python, and hardware proficiencies.",
-    statBadge: "28 NODES",
+    get statBadge() { return `${skillGroups.flatMap(group => group.skills).length} NODES`; },
   },
   {
     id: "adventures",
@@ -85,8 +86,8 @@ export const sections: SectionMeta[] = [
     screen: "Save Slots",
     href: "/adventures",
     tag: "BUILDS // 04",
-    summary: "12 shipped builds spanning multi agent copilots, real time WebSockets, IoT and web tools.",
-    statBadge: "12 BUILDS",
+    summary: "Explore AI assistants, multiplayer games, IoT devices and web tools.",
+    get statBadge() { return `${projects.length} BUILDS`; },
   },
   {
     id: "playworld",
@@ -382,7 +383,7 @@ export const projects: Project[] = [
     stack: ["React", "Node.js", "QR Attendance", "WebSockets", "REST APIs"],
     category: "web",
     live: "https://acadlyfr.vercel.app",
-    repo: "https://github.com/CraxCurl/Acadly",
+    repo: "https://github.com/CraxCurl/AcadlyFr",
     year: "2026",
     accent: "sky",
   },
@@ -399,7 +400,7 @@ export const projects: Project[] = [
     accent: "lime",
   },
   {
-    name: "EventHub Scrapper",
+    name: "EventHub Scraper",
     tagline: "Modern glassmorphic VIT EventHub scraper & portal",
     description:
       "Scrapes and consolidates VIT Chennai EventHub listings into a responsive glassmorphic dashboard with live sync, category filters, calendar export, and search.",
@@ -409,6 +410,38 @@ export const projects: Project[] = [
     repo: "https://github.com/CraxCurl/EventHubScrapper",
     year: "2026",
     accent: "violet",
+  },
+  {
+    name: "AgriX",
+    tagline: "Weather and crop health for farmers",
+    description: "Combines local rain forecasts with irrigation advice. Farmers can upload a leaf photo to check for possible diseases and review the model’s confidence alongside suggested next steps.",
+    stack: ["JavaScript", "AI", "Weather APIs"],
+    category: "ai",
+    live: "https://agri-x-ten.vercel.app",
+    repo: "https://github.com/CraxCurl/AgriX",
+    year: "2026",
+    accent: "lime",
+  },
+  {
+    name: "STIGZ",
+    tagline: "A cinematic launch page",
+    description: "A compact front-end experiment that introduces a brand through a loading sequence, oversized typography and a scrolling announcement.",
+    stack: ["CSS", "HTML", "JavaScript"],
+    category: "web",
+    live: "https://stigz.vercel.app",
+    repo: "https://github.com/CraxCurl/Stigz",
+    year: "2026",
+    accent: "violet",
+  },
+  {
+    name: "Text to Animate",
+    tagline: "A prompt-to-video prototype",
+    description: "A browser interface for describing a scene in plain language, starting a video generation request and tracking the loading state.",
+    stack: ["JavaScript", "HTML", "CSS"],
+    category: "tools",
+    repo: "https://github.com/CraxCurl/TEXT-TO-ANIMATE",
+    year: "2025",
+    accent: "amber",
   },
   {
     name: "Smart Irrigation",
@@ -474,9 +507,9 @@ export const achievements: Achievement[] = [
 ];
 
 export const stats = [
-  { value: "12", label: "Public repos" },
-  { value: "12", label: "Projects shipped" },
-  { value: "9", label: "Live deployments" },
+  { value: projects.length, label: "Projects" },
+  { value: projects.filter(project => project.live).length, label: "Demo links" },
+  { value: skillGroups.flatMap(group => group.skills).length, label: "Skills" },
   { value: "2", label: "Campus clubs" },
 ];
 
