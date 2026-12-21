@@ -1,3 +1,4 @@
+import Relic, { type RelicName } from "./Relic";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -5,6 +6,7 @@ import { Badge } from "@/components/ui/8bit/badge";
 import { Button } from "@/components/ui/8bit/button";
 
 interface PageHeaderProps {
+  relic: RelicName;
   screenTag: string;
   title: string;
   subtitle?: string;
@@ -16,6 +18,7 @@ interface PageHeaderProps {
 }
 
 export default function PageHeader({
+  relic,
   screenTag,
   title,
   subtitle,
@@ -58,7 +61,7 @@ export default function PageHeader({
         </div>
 
         {/* Title & Lead */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
           <div>
             <h1
               className={cn(
@@ -83,11 +86,12 @@ export default function PageHeader({
             </p>
           </div>
 
-          {children && (
-            <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+          <div className="grid justify-items-center gap-5">
+            <Relic name={relic} />
+            <div className="flex flex-wrap items-center gap-3 justify-center">
               {children}
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

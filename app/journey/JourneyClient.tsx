@@ -44,6 +44,7 @@ export default function JourneyClient() {
   return (
     <div className="min-h-screen">
       <PageHeader
+        relic="flag"
         screenTag="QUEST LOG // SCREEN 02"
         title="The Quest Log"
         subtitle="Journey: Career, Web Clubs & Education at VIT Chennai"

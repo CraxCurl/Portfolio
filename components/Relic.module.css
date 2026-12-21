@@ -1,0 +1,50 @@
+.stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 11rem;
+  perspective: 550px;
+  background: radial-gradient(ellipse closest-side, #9575ff35, transparent);
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 8rem;
+  height: 1rem;
+  border: 1px solid var(--secondary);
+  border-radius: 50%;
+  box-shadow: inset 0 0 12px #8368ff70, 0 0 16px #7651ff60;
+  opacity: .65;
+}
+
+.model {
+  position: relative;
+  width: 7rem;
+  height: 7rem;
+  transform-style: preserve-3d;
+  transform: rotateX(-16deg) rotateY(-28deg) rotateZ(5deg);
+}
+
+.model svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .model { transition: transform .6s cubic-bezier(.2,.8,.3,1); }
+  .stage:hover .model {
+    transform: translateY(-8px) rotateX(9deg) rotateY(26deg) rotateZ(-6deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .stage { height: 8rem; }
+  .model { width: 5rem; height: 5rem; }
+  .stage::after { width: 6rem; }
+}

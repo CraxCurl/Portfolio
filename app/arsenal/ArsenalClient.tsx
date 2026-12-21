@@ -43,10 +43,11 @@ export default function ArsenalClient() {
   return (
     <div className="min-h-screen">
       <PageHeader
+        relic="chip"
         screenTag="SKILL TREE // SCREEN 03"
         title="The Skill Tree"
         subtitle="Arsenal: Technical Skills & Machine Learning Proficiency"
-        lead="Four branches, thirty plus nodes. The bars represent self assessed confidence and hands on depth."
+        lead="Explore four skill groups. Each bar shows how confident I feel using that skill in a project."
         badge={`${totalSkills} Skills Categorized`}
         accentColor="text-secondary"
       >
