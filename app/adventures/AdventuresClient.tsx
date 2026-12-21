@@ -176,9 +176,10 @@ export default function AdventuresClient() {
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-5">
               <Button
                 size="sm"
+                aria-pressed={selectedCategory === "all"}
                 variant={selectedCategory === "all" ? "default" : "outline"}
                 onClick={() => setSelectedCategory("all")}
                 className="h-8 text-[8px] uppercase"
@@ -187,6 +188,7 @@ export default function AdventuresClient() {
               </Button>
               <Button
                 size="sm"
+                aria-pressed={selectedCategory === "ai"}
                 variant={selectedCategory === "ai" ? "default" : "outline"}
                 onClick={() => setSelectedCategory("ai")}
                 className="h-8 text-[8px] uppercase"
@@ -195,6 +197,7 @@ export default function AdventuresClient() {
               </Button>
               <Button
                 size="sm"
+                aria-pressed={selectedCategory === "web"}
                 variant={selectedCategory === "web" ? "default" : "outline"}
                 onClick={() => setSelectedCategory("web")}
                 className="h-8 text-[8px] uppercase"
@@ -203,6 +206,7 @@ export default function AdventuresClient() {
               </Button>
               <Button
                 size="sm"
+                aria-pressed={selectedCategory === "hardware"}
                 variant={selectedCategory === "hardware" ? "default" : "outline"}
                 onClick={() => setSelectedCategory("hardware")}
                 className="h-8 text-[8px] uppercase"
@@ -211,6 +215,7 @@ export default function AdventuresClient() {
               </Button>
               <Button
                 size="sm"
+                aria-pressed={selectedCategory === "tools"}
                 variant={selectedCategory === "tools" ? "default" : "outline"}
                 onClick={() => setSelectedCategory("tools")}
                 className="h-8 text-[8px] uppercase"
@@ -359,7 +364,7 @@ export default function AdventuresClient() {
 
                           {project.repo && (
                             <Button asChild size="sm" variant="ghost" className="h-7 px-2">
-                              <a href={project.repo} target="_blank" rel="noreferrer" aria-label="Source code">
+                              <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.name}`}>
                                 <GithubIcon className="size-3.5" />
                               </a>
                             </Button>
