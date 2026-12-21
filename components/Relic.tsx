@@ -82,9 +82,16 @@ const sprites = {
 };
 
 const colors: Record<string, string> = {
-  w: "#fcfcff", c: "#53dcff", b: "#16234d", y: "#ffd25c",
-  o: "#fc8e42", p: "#fa70ae", s: "#693ca2", v: "#aa80ff",
-  g: "#56efbd", h: "#bcf5ff",
+  w: "light-dark(#fcfcff, var(--foreground))",
+  c: "light-dark(#53dcff, var(--primary))",
+  b: "light-dark(#16234d, var(--background))",
+  y: "light-dark(#ffd25c, var(--primary))",
+  o: "light-dark(#fc8e42, var(--muted))",
+  p: "light-dark(#fa70ae, var(--primary))",
+  s: "light-dark(#693ca2, var(--muted))",
+  v: "light-dark(#aa80ff, var(--secondary))",
+  g: "light-dark(#56efbd, var(--primary))",
+  h: "light-dark(#bcf5ff, var(--muted-foreground))",
 };
 
 export type RelicName = keyof typeof sprites;
@@ -106,7 +113,7 @@ export default function Relic({ name }: { name: RelicName }) {
         {Array.from({ length: 10 }, (_, i) => (
           <svg key={i} viewBox={box} style={{ transform: `translateZ(${i * 2}px)` }}>
             {i === 0 && <defs><path id={id} d={Object.values(paths).join("")} /></defs>}
-            <use href={`#${id}`} fill={i < 2 ? "#251e59" : "#6244b7"} />
+            <use href={`#${id}`} fill={i < 2 ? "light-dark(#251e59, var(--background))" : "light-dark(#6244b7, var(--muted))"} />
             {i === 9 && Object.entries(paths).map(([key, d]) => (
               <path key={key} d={d} fill={colors[key]} stroke={colors[key]} strokeWidth=".025" />
             ))}

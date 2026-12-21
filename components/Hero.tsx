@@ -73,7 +73,7 @@ export default function Hero() {
             <span className="mt-2 block text-primary">{profile.titleBottom}</span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-sm dark:text-slate-200 leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-8 max-w-xl text-sm dark:text-muted-foreground leading-relaxed text-muted-foreground sm:text-base">
             {profile.tagline}
           </p>
 

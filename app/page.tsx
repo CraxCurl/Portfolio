@@ -193,7 +193,7 @@ export default function Home() {
       </section>
 
       {/* Ready to Join Banner */}
-      <section className="border-t-4 border-foreground bg-emerald-800 py-16 text-white dark:bg-linear-to-r dark:from-indigo-950 dark:via-[#1b2150] dark:to-[#092943] dark:border-ring">
+      <section className="border-t-4 border-foreground bg-emerald-800 py-16 text-white dark:bg-muted dark:text-foreground dark:border-ring">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-5 text-center sm:px-8 lg:flex-row lg:text-left">
           <div>
             <p className="retro text-[10px] uppercase opacity-90">
@@ -211,7 +211,7 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="h-11 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
+              className="h-11 bg-amber-300 text-slate-950 hover:bg-amber-200 dark:bg-primary dark:text-primary-foreground dark:hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
             >
               <Link href="/contact">
                 Contact me
@@ -222,7 +222,7 @@ export default function Home() {
               asChild
               size="lg"
               variant="outline"
-              className="h-11 bg-white text-slate-950 hover:bg-emerald-100 hover:text-slate-950 dark:bg-white dark:text-slate-950 dark:hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
+              className="h-11 bg-white text-slate-950 hover:bg-emerald-100 hover:text-slate-950 dark:bg-background dark:text-foreground dark:hover:bg-card dark:hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white text-[10px]"
             >
               <a href={`mailto:${profile.email}`}>
                 <Mail aria-hidden="true" className="mr-2 size-4" />

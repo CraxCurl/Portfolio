@@ -1,6 +1,12 @@
 import { profile } from "@/lib/data";
 
-const shades = ["#202933", "#07472e", "#087844", "#20ac59", "#64df83"];
+const shades = [
+  "light-dark(#202933, var(--card))",
+  "light-dark(#07472e, var(--muted))",
+  "light-dark(#087844, color-mix(in srgb, var(--muted), var(--primary)))",
+  "light-dark(#20ac59, var(--primary))",
+  "light-dark(#64df83, var(--secondary))",
+];
 const refresh = { revalidate: 21600 };
 
 async function calendar() {
@@ -37,10 +43,10 @@ export default async function Activity() {
     calendar().catch(() => null), problems().catch(() => null),
   ]);
   return (
-    <section aria-label="Coding activity" className="bg-[#0d1117] py-10 text-white">
+    <section aria-label="Coding activity" className="bg-[#0d1117] dark:bg-background dark:text-foreground py-10 text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_240px]">
         <div className="min-w-0">
-          <a href={profile.links.github} className="retro text-xs text-[#64df83] hover:underline">GitHub / CraxCurl ↗</a>
+          <a href={profile.links.github} className="retro text-xs text-[#64df83] dark:text-primary hover:underline">GitHub / CraxCurl ↗</a>
           {graph ? <>
             <p className="my-3 text-sm">{graph.total ? `${graph.total} contributions` : "Contribution activity"} in the last year</p>
             <div className="overflow-x-auto" dir="rtl" tabIndex={0} aria-label="Scroll to see earlier months">
@@ -53,20 +59,20 @@ export default async function Activity() {
                     className="relative aspect-square rounded-[2px]"
                     style={{ gridColumn: column, gridRow: row, background: shades[level] }}>
                     {row === 2 && day.getUTCDate() <= 7 && column <= Math.ceil((graph.offset + graph.days.length) / 7) - 2 &&
-                      <span className="absolute bottom-full pb-0.5 text-[10px] text-slate-300">
+                      <span className="absolute bottom-full pb-0.5 text-[10px] text-slate-300 dark:text-muted-foreground">
                         {day.toLocaleString("en", { month: "short", timeZone: "UTC" })}
                       </span>}
                   </div>;
                 })}
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-end gap-1 text-xs text-slate-300">
+            <div className="mt-3 flex items-center justify-end gap-1 text-xs text-slate-300 dark:text-muted-foreground">
               Less {shades.map(color => <span key={color} className="size-3 rounded-[2px]" style={{ background: color }} />)} More
             </div>
           </> : <p className="mt-4 text-sm">View the contribution calendar on GitHub.</p>}
         </div>
-        <div className="border-t border-slate-700 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-          <a href={profile.links.leetcode} className="retro text-xs text-amber-300 hover:underline">LeetCode ↗</a>
+        <div className="border-t border-slate-700 dark:border-border pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+          <a href={profile.links.leetcode} className="retro text-xs text-amber-300 dark:text-secondary hover:underline">LeetCode ↗</a>
           <p className="my-3 text-sm">Vinayak_tripathi</p>
           {!solved && <p className="text-sm">Open LeetCode to see current problem totals.</p>}
           {solved?.map(({difficulty, count}) => (

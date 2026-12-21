@@ -23,11 +23,11 @@ export default function PlayworldClient() {
         subtitle="Playworld: Hackathon Achievements & Open Source Selections"
         lead="Selections, hackathon runs and certifications worth putting on the shelf."
         badge="Accredited Honors"
-        accentColor="text-yellow-500"
+        accentColor="text-yellow-500 dark:text-secondary"
       >
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="retro text-[8px] uppercase">
-            <Star className="mr-1 size-2.5 text-yellow-500" />
+            <Star className="mr-1 size-2.5 text-yellow-500 dark:text-secondary" />
             Hall of Fame
           </Badge>
           <Badge variant="secondary" className="retro text-[8px] uppercase">

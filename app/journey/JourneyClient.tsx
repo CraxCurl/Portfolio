@@ -20,7 +20,7 @@ function QuestIcon({ kind }: { kind: TimelineItem["kind"] }) {
   const Icon = kind === "education" ? GraduationCap : Briefcase;
 
   return (
-    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center bg-foreground text-background dark:bg-ring dark:text-background">
+    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center bg-foreground text-background dark:bg-muted dark:text-foreground">
       <Icon className="size-3.5" aria-hidden="true" />
     </span>
   );

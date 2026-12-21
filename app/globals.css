@@ -10,7 +10,7 @@
  *
  *  8bitcn wraps shadcn/ui, so the whole kit is driven by the standard
  *  shadcn variable set. The palette here is a CRT arcade cabinet:
- *  cyan and violet on midnight blue in the dark, ink-on-paper in the light.
+ *  olive and lime on charcoal in the dark, ink-on-paper in the light.
  *
  *  `--ring` matters more than usual — every 8bitcn component draws its
  *  pixel border with `border-foreground dark:border-ring`, so in dark
@@ -68,30 +68,32 @@ html.light { color-scheme: light; }
 
 .dark {
   color-scheme: dark;
-  --background: #080b19;
-  --foreground: #f3f6ff;
-  --card: #121a32;
+  --background: #0a0c09;
+  --card: #1b1f1a;
+  --olive: #2d3f0e;
+  --primary: #8cb31d;
+
+  --foreground: #f1f4e9;
   --card-foreground: var(--foreground);
-  --popover: #182343;
+  --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: #5ce9ff;
-  --primary-foreground: #041525;
-  --secondary: #be9dff;
-  --secondary-foreground: #190b33;
-  --accent: #ff90c0;
-  --accent-foreground: #300d24;
-  --muted: #1c2747;
-  --muted-foreground: #b0c1df;
-  --destructive: #ff8e8c;
-  --destructive-foreground: #260b12;
-  --border: #35486b;
-  --input: #647ca5;
-  --ring: #546f9f;
+  --primary-foreground: var(--background);
+  --secondary: color-mix(in srgb, var(--primary) 65%, var(--foreground));
+  --secondary-foreground: var(--background);
+  --accent: var(--primary);
+  --accent-foreground: var(--background);
+  --muted: var(--olive);
+  --muted-foreground: #bdc6b4;
+  --destructive: #ff998b;
+  --destructive-foreground: var(--background);
+  --border: #394333;
+  --input: #737e61;
+  --ring: var(--olive);
   --chart-1: var(--primary);
   --chart-2: var(--secondary);
-  --chart-3: var(--accent);
-  --chart-4: #ffcf66;
-  --chart-5: #78f5be;
+  --chart-3: var(--olive);
+  --chart-4: var(--muted-foreground);
+  --chart-5: var(--foreground);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -102,18 +104,7 @@ html.light { color-scheme: light; }
   --sidebar-ring: var(--ring);
 }
 
-.dark body {
-  background-image: radial-gradient(ellipse at 85% 0%, #38257755, transparent 56%),
-    radial-gradient(ellipse at 0 70%, #10375855, transparent 50%);
-  background-attachment: fixed;
-}
-
-.dark [data-slot="card"] {
-  background-image: linear-gradient(135deg, #23335980, transparent 65%);
-}
-
 .dark header {
-  box-shadow: 0 8px 32px #03051b66;
   border-bottom: 1px solid var(--border);
 }
 
@@ -252,7 +243,7 @@ html.light { color-scheme: light; }
   text-shadow: 3px 3px 0 var(--foreground);
 }
 .dark .text-pixel {
-  text-shadow: 3px 4px 0 #302364, 0 0 26px #6d9fff38;
+  text-shadow: 3px 4px 0 var(--olive);
 }
 
 /* Notched corners, cut on the pixel grid. */
@@ -400,33 +391,18 @@ html.light { color-scheme: light; }
 
 /* A static perspective floor leaves the moving elements under visitor control. */
 .night-sky {
-  background:
-    radial-gradient(ellipse at 74% 46%, #6736b95c, transparent 43%),
-    radial-gradient(ellipse at 20% 90%, #0d8cb33b, transparent 50%),
-    linear-gradient(#080b19, #111534 72%, #080b19);
+  background: var(--background);
   perspective: 340px;
   overflow: hidden;
-}
-
-.night-sky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(#c4cfff9c 1px, transparent 1.5px),
-    radial-gradient(#5ce9ff7a 1px, transparent 1.5px),
-    radial-gradient(#ff90c066 1px, transparent 1.5px);
-  background-size: 137px 113px, 197px 173px, 269px 211px;
-  background-position: 14px 38px, 49px 57px, 121px 0;
-  mask-image: linear-gradient(to bottom, black, #0005 60%, transparent);
 }
 
 .horizon {
   position: absolute;
   inset: auto -75% 0;
   height: 26%;
-  background-image: linear-gradient(#9772ff55 1px, transparent 1px),
-    linear-gradient(90deg, #5aeaff42 1px, transparent 1px);
+  background-image: linear-gradient(var(--olive) 1px, transparent 1px),
+    linear-gradient(90deg, var(--olive) 1px, transparent 1px);
+  opacity: .6;
   background-size: 66px 30px;
   transform-origin: top;
   transform: rotateX(54deg);

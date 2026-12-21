@@ -25,7 +25,7 @@ const icons: Record<SkillGroup["icon"], typeof Cpu> = {
   systems: Wrench,
 };
 
-const fills = ["bg-primary", "bg-secondary", "bg-accent", "bg-yellow-500"];
+const fills = ["bg-primary", "bg-secondary", "bg-accent", "bg-yellow-500 dark:bg-secondary"];
 
 export default function ArsenalClient() {
   const [searchTerm, setSearchTerm] = useState("");

@@ -36,7 +36,7 @@ function Card({ className, font, ...props }: BitCardProps) {
   return (
     <div
       className={cn(
-        "relative bg-card text-card-foreground border-y-6 border-foreground dark:border-border dark:border-y-2 dark:shadow-[5px_6px_0_#050918] p-0!",
+        "relative bg-card text-card-foreground border-y-6 border-foreground dark:border-border dark:border-y-2 dark:shadow-[5px_6px_0_var(--background)] p-0!",
         className
       )}
     >

@@ -24,19 +24,19 @@ const accents: Record<Project["accent"], { text: string; block: string; border: 
   pink: { text: "text-accent", block: "bg-accent", border: "hover:border-accent" },
   lime: { text: "text-primary", block: "bg-primary", border: "hover:border-primary" },
   sky: {
-    text: "text-sky-600 dark:text-sky-400",
-    block: "bg-sky-600 dark:bg-sky-400",
-    border: "hover:border-sky-500",
+    text: "text-sky-600 dark:text-secondary",
+    block: "bg-sky-600 dark:bg-primary",
+    border: "hover:border-sky-500 dark:hover:border-primary",
   },
   violet: {
-    text: "text-violet-600 dark:text-violet-400",
-    block: "bg-violet-600 dark:bg-violet-400",
-    border: "hover:border-violet-500",
+    text: "text-violet-600 dark:text-secondary",
+    block: "bg-violet-600 dark:bg-primary",
+    border: "hover:border-violet-500 dark:hover:border-primary",
   },
   amber: {
-    text: "text-yellow-600 dark:text-yellow-400",
-    block: "bg-yellow-600 dark:bg-yellow-400",
-    border: "hover:border-yellow-500",
+    text: "text-yellow-600 dark:text-secondary",
+    block: "bg-yellow-600 dark:bg-primary",
+    border: "hover:border-yellow-500 dark:hover:border-primary",
   },
 };
 

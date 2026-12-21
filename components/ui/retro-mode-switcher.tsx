@@ -23,7 +23,7 @@ export function RetroModeSwitcher({ className }: RetroModeSwitcherProps) {
       variant="ghost"
       aria-label="Toggle theme"
       title="Toggle theme (D)"
-      className="group/toggle h-10 w-10 cursor-pointer bg-muted px-0 text-foreground dark:text-amber-300 dark:hover:text-background"
+      className="group/toggle h-10 w-10 cursor-pointer bg-muted px-0 text-foreground dark:text-secondary dark:hover:text-background"
       onClick={toggleTheme}
     >
       <svg
