@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { drawBuilder, plans, workTime } from "./builder-art";
+import { drawBuilder, drawReturn, plans, returnDuration, workTime } from "./builder-art";
+import { bridgeDuration, bridgePose, drawBridge, drawFlowers, giftDuration, giftPose } from "./builder-routines";
 import { setStevePreference, useStevePreference } from "./steve-preference";
 
 export default function Builder() {
@@ -12,15 +13,46 @@ export default function Builder() {
   if (preference === "binned") {
     return <Link href="/contact#steve" className={label}>Steve is away 😢 · Contact</Link>;
   }
-  const enabled = preference === "on";
+  const enabled = preference === "on" || preference === "returning";
   return (
     <>
-      {enabled && <WalkingSteve />}
+      {preference === "returning" ? <ReturningSteve /> : enabled && <WalkingSteve />}
       <button type="button" aria-pressed={enabled} className={label}
         onClick={() => setStevePreference(enabled ? "off" : "on")}>
         Builder {enabled ? "ON" : "OFF"}
       </button>
     </>
+  );
+}
+
+function ReturningSteve() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const ctx = canvas.current?.getContext("2d");
+    if (!ctx) {
+      setStevePreference("on");
+      return;
+    }
+    let start: number | undefined;
+    let request: number;
+    const frame = (now: number) => {
+      start ??= now;
+      const seconds = (now - start) / 1000;
+      if (seconds >= returnDuration) {
+        setStevePreference("on");
+        return;
+      }
+      ctx.clearRect(0, 0, 128, 112);
+      drawReturn(ctx, seconds);
+      request = requestAnimationFrame(frame);
+    };
+    request = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(request);
+  }, []);
+
+  return (
+    <canvas ref={canvas} width={128} height={112} aria-hidden="true"
+      className="pixelated pointer-events-none fixed bottom-[env(safe-area-inset-bottom)] left-0 z-[105] h-[126px] w-[144px] sm:h-[168px] sm:w-[192px]" />
   );
 }
 
@@ -73,18 +105,33 @@ function WalkingSteve() {
 
     let scale = 1;
     let span = 0;
-    let progress = 0;
+    let phase: "build" | "bridge" | "flowers" | "walk" = "build";
+    let start = 0;
+    let end = 0;
+    let heading = 1;
+    let direction = 1;
+    let lift = 0;
     let job = 0;
     let elapsed = 0;
-    let distance = 0;
     let previous = 0;
     let request = 0;
 
     const resize = () => {
       scale = surface.clientWidth / surface.width;
-      // Leave room for half the head at each end. Progress survives resizing.
-      span = Math.max(1, document.documentElement.clientWidth - 14 * scale);
+      const nextSpan = Math.max(1, document.documentElement.clientWidth / scale - 14);
+      const remaining = end - start;
+      start = span ? start * nextSpan / span : 0;
+      span = nextSpan;
+      end = Math.max(0, Math.min(span, start + remaining));
     };
+
+    function nextStop() {
+      if (start >= span) heading = -1;
+      if (start <= 0) heading = 1;
+      // Even steps prevent a tiny final bridge against the screen edge.
+      const room = heading === 1 ? span - start : start;
+      end = room <= 96 ? (heading === 1 ? span : 0) : start + heading * room / Math.ceil(room / 96);
+    }
 
     const frame = (now: number) => {
       request = requestAnimationFrame(frame);
@@ -94,43 +141,66 @@ function WalkingSteve() {
       const plan = plans[job % plans.length];
       if (grab.current) {
         // Keep the construction site out of the dragged sprite.
-        ctx.clearRect(0, 0, 128, 56);
+        ctx.clearRect(0, 0, surface.width, surface.height);
         ctx.save();
-        ctx.translate(64, 53);
-        ctx.scale(job % 2 === 0 ? 1 : -1, 1);
+        ctx.translate(128, 77 - lift);
+        ctx.scale(direction, 1);
         drawBuilder(ctx, plan, 0, .45, true);
         ctx.restore();
         return;
       }
-      const heading = job % 2 === 0 ? 1 : -1;
 
-      if (progress < 1) {
-        const next = Math.min(1, progress + 82 * scale * dt / span);
-        distance += (next - progress) * span / scale;
-        progress = next;
-      } else {
-        elapsed += dt;
-        if (elapsed >= workTime(plan)) {
-          progress = 0;
-          distance = 0;
-          elapsed = 0;
-          job++;
-          return;
+      elapsed += dt;
+      const length = Math.abs(end - start);
+      const duration = { build: workTime(plan), bridge: bridgeDuration,
+        flowers: giftDuration, walk: length / 82 }[phase];
+      if (elapsed >= duration) {
+        elapsed = 0;
+        if (phase === "build" || phase === "flowers") {
+          nextStop();
+          phase = phase === "build" && Math.abs(end - start) >= 48 ? "bridge" : "walk";
+        } else {
+          start = end;
+          phase = phase === "bridge" ? "flowers" : "build";
+          if (phase === "build") job++;
         }
+        return;
       }
 
-      // At the edge, face back into the viewport to place and mine the blocks.
-      const walking = progress < 1;
-      const direction = walking ? heading : -heading;
-      const x = 7 * scale + span * (heading === 1 ? progress : 1 - progress);
-      const edgeDistance = Math.min(progress, 1 - progress) * span / scale;
-      const stride = Math.sin(distance * Math.PI / 11) * Math.min(1, edgeDistance / 8);
-      button.style.transform = `translate3d(${x}px,0,0) translateX(-50%)`;
-      ctx.clearRect(0, 0, 128, 56);
+      const bridge = phase === "bridge" ? bridgePose(elapsed) : null;
+      const progress = bridge?.crossing ?? (phase === "walk" ? elapsed / duration : 0);
+      const position = start + (end - start) * progress;
+      direction = heading;
+      if (bridge?.crossing === 1) direction = -heading;
+      if (phase === "build" || phase === "flowers") {
+        if (position < 55) direction = 1;
+        else if (span - position < 55) direction = -1;
+      }
+
+      const x = (7 + position) * scale;
+      const stride = Math.sin(progress * Math.PI * 8) * Math.min(1, position / 8, (span - position) / 8);
+      // Keep the entire grab target reachable even when Steve is flush left.
+      const center = Math.min((span + 14) * scale - 22, Math.max(22, x));
+      lift = bridge?.height ?? 0;
+      const rise = lift * scale;
+      button.style.transform = `translate3d(${center}px,${-rise}px,0) translateX(-50%)`;
+      surface.style.transform = `translate(${x - center}px, ${rise}px)`;
+      ctx.clearRect(0, 0, surface.width, surface.height);
       ctx.save();
-      ctx.translate(64, 53);
+      ctx.translate(128, 77);
+      if (bridge) {
+        ctx.save();
+        ctx.scale(heading, 1);
+        ctx.translate(-Math.round(length * progress), 0);
+        drawBridge(ctx, elapsed, length);
+        ctx.restore();
+      }
       ctx.scale(direction, 1);
-      drawBuilder(ctx, plan, elapsed, stride, walking);
+      ctx.translate(0, -lift);
+      const gesture = phase === "flowers" ? giftPose(elapsed) : bridge?.gesture;
+      if (phase === "build") drawBuilder(ctx, plan, elapsed, 0, false);
+      else drawBuilder(ctx, plan, 0, stride, true, false, gesture);
+      if (phase === "flowers") drawFlowers(ctx, elapsed);
       ctx.restore();
     };
 
@@ -164,7 +234,7 @@ function WalkingSteve() {
         aria-label="Grab Steve. Press Enter then Delete to hide, or Escape to cancel."
         aria-pressed={held}
         title="Drag Steve to the bin"
-        className="fixed bottom-[env(safe-area-inset-bottom)] left-0 z-[105] h-[54px] w-9 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]"
+        className="fixed bottom-[env(safe-area-inset-bottom)] left-0 z-[105] h-[54px] w-11 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]"
         onPointerDown={event => {
           if (!event.isPrimary || event.button !== 0 || grab.current) return;
           event.preventDefault();
@@ -193,8 +263,8 @@ function WalkingSteve() {
           setHeld(true);
         }}
       >
-        <canvas ref={canvas} width={128} height={56} aria-hidden="true"
-          className="pixelated pointer-events-none absolute bottom-0 left-1/2 h-[63px] w-[144px] max-w-none -translate-x-1/2 sm:h-[84px] sm:w-[192px]" />
+        <canvas ref={canvas} width={256} height={80} aria-hidden="true"
+          className="pixelated pointer-events-none absolute bottom-0 left-1/2 h-[90px] w-[288px] max-w-none -translate-x-1/2 sm:h-[120px] sm:w-[384px]" />
       </button>
     </>
   );

@@ -94,7 +94,7 @@ export default function ContactClient() {
           {steve === "binned" && (
             <div className="mb-8 flex flex-wrap items-center justify-between gap-5 border-2 border-dashed border-primary bg-card p-5">
               <p className="text-sm">Steve misses building here.</p>
-              <Button type="button" onClick={() => setStevePreference("on")} className="text-[10px]">
+              <Button type="button" onClick={() => setStevePreference("returning")} className="min-h-11 touch-manipulation text-[10px]">
                 Bring back Steve 😢
               </Button>
             </div>
