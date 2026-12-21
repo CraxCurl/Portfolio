@@ -43,7 +43,7 @@ export default function ArsenalClient() {
   return (
     <div className="min-h-screen">
       <PageHeader
-        relic="chip"
+        scene="arsenal"
         screenTag="SKILL TREE // SCREEN 03"
         title="The Skill Tree"
         subtitle="Arsenal: Technical Skills & Machine Learning Proficiency"

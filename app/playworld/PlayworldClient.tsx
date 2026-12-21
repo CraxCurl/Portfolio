@@ -17,7 +17,7 @@ export default function PlayworldClient() {
   return (
     <div className="min-h-screen">
       <PageHeader
-        relic="trophy"
+        scene="playworld"
         screenTag="TROPHY ROOM // SCREEN 05"
         title="The Trophy Room"
         subtitle="Playworld: Hackathon Achievements & Open Source Selections"

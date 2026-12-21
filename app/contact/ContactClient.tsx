@@ -68,7 +68,7 @@ export default function ContactClient() {
   return (
     <div className="min-h-screen">
       <PageHeader
-        relic="mail"
+        scene="contact"
         screenTag="PLAYER 2 JOIN // SCREEN 06"
         title="Player 2, Join?"
         subtitle="Contact: Collaboration, Internships & Direct Messaging"

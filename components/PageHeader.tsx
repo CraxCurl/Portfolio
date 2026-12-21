@@ -1,4 +1,4 @@
-import Relic, { type RelicName } from "./Relic";
+import Landscape, { type LandscapeName } from "./Landscape";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/8bit/badge";
 import { Button } from "@/components/ui/8bit/button";
 
 interface PageHeaderProps {
-  relic: RelicName;
+  scene: LandscapeName;
   screenTag: string;
   title: string;
   subtitle?: string;
@@ -18,7 +18,7 @@ interface PageHeaderProps {
 }
 
 export default function PageHeader({
-  relic,
+  scene,
   screenTag,
   title,
   subtitle,
@@ -86,8 +86,8 @@ export default function PageHeader({
             </p>
           </div>
 
-          <div className="grid justify-items-center gap-5">
-            <Relic name={relic} />
+          <div className="grid justify-items-center gap-5 min-w-0">
+            <Landscape name={scene} />
             <div className="flex flex-wrap items-center gap-3 justify-center">
               {children}
             </div>

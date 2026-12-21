@@ -141,7 +141,7 @@ export default function AdventuresClient() {
   return (
     <div className="min-h-screen">
       <PageHeader
-        relic="disk"
+        scene="adventures"
         screenTag="SAVE SLOTS // SCREEN 04"
         title="The Save Slots"
         subtitle="Adventures: Shipped AI & Full Stack Projects"
