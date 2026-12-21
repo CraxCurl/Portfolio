@@ -422,17 +422,6 @@ export const projects: Project[] = [
     accent: "lime",
   },
   {
-    name: "STIGZ",
-    tagline: "A cinematic launch page",
-    description: "A compact front-end experiment that introduces a brand through a loading sequence, oversized typography and a scrolling announcement.",
-    stack: ["CSS", "HTML", "JavaScript"],
-    category: "web",
-    live: "https://stigz.vercel.app",
-    repo: "https://github.com/CraxCurl/Stigz",
-    year: "2026",
-    accent: "violet",
-  },
-  {
     name: "Text to Animate",
     tagline: "A prompt-to-video prototype",
     description: "A browser interface for describing a scene in plain language, starting a video generation request and tracking the loading state.",
