@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { profile, sections } from "@/lib/data";
+import ConsoleNav from "./ConsoleNav";
+import { profile } from "@/lib/data";
 import { GithubIcon, HeartIcon, LinkedinIcon } from "@/components/PixelIcon";
 import { Button } from "@/components/ui/8bit/button";
 
@@ -59,7 +60,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <Link
               href="/"
@@ -98,26 +99,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="lg:shrink-0">
-            <p className="retro text-[9px] text-muted-foreground uppercase">
-              Select screen
-            </p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-10 gap-y-3.5">
-              {sections.map(({ id, label, href }) => (
-                <li key={id}>
-                  <Link
-                    href={href}
-                    className="retro group flex items-center gap-2 text-[10px] text-foreground uppercase transition-colors hover:text-primary"
-                  >
-                    <span className="text-[8px] text-muted-foreground transition-colors group-hover:text-primary">
-                      &gt;
-                    </span>
-                    <span>{label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <ConsoleNav />
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t-4 border-dashed border-foreground pt-8 sm:flex-row sm:items-center sm:justify-between dark:border-ring">

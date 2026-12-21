@@ -90,7 +90,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="nav-keys hidden items-center gap-1 lg:flex">
           {[...navLeft, ...navRight].map((id) => (
             <NavLink key={id} id={id} active={isSectionActive(id)} />
           ))}

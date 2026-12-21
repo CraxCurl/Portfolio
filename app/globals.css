@@ -380,3 +380,22 @@ html.light { color-scheme: light; }
     display: none;
   }
 }
+
+/* Raised keys move within the existing navigation bar. */
+.nav-keys {
+  perspective: 760px;
+}
+
+.nav-keys a {
+  transition: transform 130ms, box-shadow 130ms, background-color 130ms;
+}
+
+.nav-keys a:is(:hover, :focus-visible, [aria-current]) {
+  transform: translateY(-2px) rotateX(8deg);
+  box-shadow: 0 3px 0 var(--ring), 0 5px 0 #0002;
+}
+
+.nav-keys a:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
