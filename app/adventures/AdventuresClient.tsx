@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ProjectScreenshots from "@/components/ProjectScreenshots";
 import { useState } from "react";
 import { ArrowUpRight, Play, Sparkles, Filter } from "lucide-react";
 import { featuredProject, projects, type Project, type ProjectCategory } from "@/lib/data";
@@ -57,21 +57,6 @@ function StackList({ stack }: { stack: string[] }) {
   );
 }
 
-function Screenshots({ project }: { project: Project }) {
-  if (!project.screenshots?.length) return null;
-  return (
-    <div className="mt-5 grid gap-4 sm:grid-cols-2">
-      {project.screenshots.map(({ src, alt, caption }) => (
-        <a key={src} href={src} className="text-sm font-bold underline underline-offset-4">
-          <Image src={src} alt={alt} width={1280} height={720}
-            sizes="(max-width: 639px) 90vw, 320px" className="mb-2 border-2 border-foreground" />
-          {caption} ↗
-        </a>
-      ))}
-    </div>
-  );
-}
-
 function ProjectDialog({
   project,
   index,
@@ -109,7 +94,7 @@ function ProjectDialog({
         <p className="text-sm leading-relaxed text-muted-foreground">
           {project.description}
         </p>
-        <Screenshots project={project} />
+        <ProjectScreenshots project={project} />
 
         <div className="mt-4 flex flex-col gap-6">
           <div>
@@ -279,7 +264,7 @@ export default function AdventuresClient() {
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     {featuredProject.description}
                   </p>
-                  <Screenshots project={featuredProject} />
+                  <ProjectScreenshots project={featuredProject} />
                 </div>
 
                 <div className="flex flex-col justify-between gap-6 border-t-2 border-dashed border-border pt-6 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-10">

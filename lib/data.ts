@@ -288,6 +288,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "AscendIQ",
+    screenshots: [
+      { src: "/ascendiq-home.webp", alt: "AscendIQ landing page with the Forge Your Future Career headline and Get Started button", caption: "Landing page" },
+      { src: "/ascendiq-overview.webp", alt: "AscendIQ overview showing AI skill assessment, personalized roadmaps and mentor guidance", caption: "How AscendIQ works" },
+    ],
     featured: true,
     tagline: "Multi agent AI career copilot",
     description:

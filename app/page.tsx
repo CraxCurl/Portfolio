@@ -1,3 +1,4 @@
+import ProjectScreenshots from "@/components/ProjectScreenshots";
 import Activity from "@/components/Activity";
 import Link from "next/link";
 import { Mail, ArrowRight, Sparkles, Terminal, Trophy, Cpu, Briefcase, MessageSquare, Play } from "lucide-react";
@@ -159,6 +160,8 @@ export default function Home() {
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     {featuredProject.description}
                   </p>
+
+                  <ProjectScreenshots project={featuredProject} />
 
                   <div className="mt-6 flex flex-wrap gap-2">
                     {featuredProject.stack.map((tech) => (
