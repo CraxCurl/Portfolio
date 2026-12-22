@@ -48,7 +48,7 @@ function TickerTrack({ isDuplicate = false }: { isDuplicate?: boolean }) {
 
 export default function Footer() {
   return (
-    <footer className="relative border-t-4 border-foreground bg-card/50 dark:border-ring">
+    <footer className="relative overflow-x-clip border-t-4 border-foreground bg-card/50 dark:border-ring">
       <FooterTicker>
         <TickerTrack />
         <TickerTrack isDuplicate />

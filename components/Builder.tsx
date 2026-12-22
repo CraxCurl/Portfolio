@@ -9,13 +9,15 @@ import { drawBuilder, drawReturn, plans, returnDuration, workTime } from "./buil
 import { bridgeDuration, bridgePose, drawBridge, drawFlowers, giftDuration, giftPose, activityDeck, drawExtra, drawFireflies, extraPose, type Activity } from "./builder-routines";
 import { setStevePreference, useStevePreference } from "./steve-preference";
 
+type MotionMode = "reduced" | "economy" | "normal";
+
 export default function Builder() {
   const preference = useStevePreference();
-  const [staticMode, setStaticMode] = useState(true);
+  const [mode, setMode] = useState<MotionMode>("reduced");
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const conserve = conserveMotion();
-    const sync = () => setStaticMode(conserve || motion.matches);
+    const sync = () => setMode(motion.matches ? "reduced" : conserve ? "economy" : "normal");
     motion.addEventListener("change", sync);
     sync();
     return () => motion.removeEventListener("change", sync);
@@ -28,7 +30,7 @@ export default function Builder() {
   const enabled = preference === "on" || preference === "returning";
   return (
     <>
-      {preference === "returning" && !staticMode ? <ReturningSteve /> : enabled && <WalkingSteve staticMode={staticMode} />}
+      {preference === "returning" && mode === "normal" ? <ReturningSteve /> : enabled && <WalkingSteve mode={mode} />}
       <button type="button" aria-pressed={enabled} className={label}
         onClick={() => setStevePreference(enabled ? "off" : "on")}>
         Builder {enabled ? "ON" : "OFF"}
@@ -68,17 +70,20 @@ function ReturningSteve() {
   );
 }
 
-type Placement = { x: number; footerY?: number };
+type Placement = { x: number; footerY?: number; roaming?: boolean };
 const restingSpot: Placement = { x: 0 };
 
-function WalkingSteve({ staticMode }: { staticMode: boolean }) {
+function WalkingSteve({ mode }: { mode: MotionMode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [heart, setHeart] = useState<Origin | null>(null);
   const handle = useRef<HTMLButtonElement>(null);
   const bin = useRef<HTMLDivElement>(null);
   const grab = useRef<{ id: number; x: number; y: number; offset?: number } | null>(null);
   const [placement, setSpot] = useState<Placement | null>(null);
+  // On constrained devices wait for a deliberate drag before running the loop.
+  const staticMode = mode === "reduced" || (mode === "economy" && !placement);
   const spot = placement ?? (staticMode ? restingSpot : null);
+  const resting = !!spot && (staticMode || !spot.roaming);
   const releaseBottom = useRef<number | null>(null);
   const fall = useRef<Animation | null>(null);
   const [held, setHeld] = useState(false);
@@ -95,7 +100,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
     const footer = button.closest("footer");
     const { clientX: x, clientY: y } = event;
     if (Math.hypot(x - start.x, y - start.y) <= 4) {
-      if (placement && !staticMode) setSpot(null);
+      if (placement && resting && !staticMode) setSpot({ ...placement, roaming: true });
       cancel();
       return;
     }
@@ -145,6 +150,20 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
     };
   }, [held]);
 
+  useEffect(() => {
+    if (!placement || placement.roaming || staticMode || held) return;
+    const landing = fall.current;
+    // Include the remaining fall without relying on a finish event to wake Steve.
+    const duration = Number(landing?.effect?.getComputedTiming().endTime ?? 0);
+    const remaining = Math.max(0, duration - Number(landing?.currentTime ?? 0));
+    const timer = window.setTimeout(() => {
+      if (!grab.current) {
+        setSpot(current => current && current === placement ? { ...current, roaming: true } : current);
+      }
+    }, 3000 + remaining);
+    return () => window.clearTimeout(timer);
+  }, [placement, staticMode, held]);
+
   function nearBin(event: PointerEvent<HTMLButtonElement>) {
     const bounds = bin.current?.getBoundingClientRect();
     if (!bounds) return false;
@@ -158,7 +177,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
     const button = handle.current;
     if (!button || !surface || !ctx) return;
 
-    if (spot) {
+    if (spot && resting) {
       button.style.transform = spot.footerY === undefined ? "translateX(-50%)" : "translate(-50%, -50%)";
       surface.style.transform = "";
 
@@ -192,6 +211,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
       };
     }
 
+    const inFooter = spot?.footerY !== undefined;
     const drawActivity = activityDeck();
     let next: Activity = "build";
     let clock = 0;
@@ -227,7 +247,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
 
     const frame = (now: number) => {
       request = requestAnimationFrame(frame);
-      if (previous && now - previous < 1000 / 30) return;
+      if (previous && now - previous < 1000 / (mode === "economy" ? 15 : 30)) return;
       const dt = previous ? Math.min((now - previous) / 1000, .08) : 0;
       previous = now;
       const plan = plans[job % plans.length];
@@ -280,7 +300,7 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
       const center = Math.min((span + 14) * scale - 22, Math.max(22, x));
       lift = bridge?.height ?? 0;
       const rise = lift * scale;
-      button.style.transform = `translate3d(${center}px,${-rise}px,0) translateX(-50%)`;
+      button.style.transform = `translate3d(${center}px,${-rise}px,0) translate(-50%, ${inFooter ? "-50%" : "0"})`;
       surface.style.transform = `translate(${x - center}px, ${rise}px)`;
       ctx.clearRect(0, 0, surface.width, surface.height);
       ctx.save();
@@ -312,13 +332,33 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
     };
 
     resize();
+    if (spot) {
+      // Convert the clamped drop center back to the walking animation's canvas units.
+      const width = document.documentElement.clientWidth;
+      const center = Math.max(22, Math.min(width - 22, spot.x * width));
+      start = center / scale - 7;
+      heading = spot.x > .5 ? -1 : 1;
+      nextStop();
+      phase = "walk";
+    }
     window.addEventListener("resize", resize);
-    request = requestAnimationFrame(frame);
+    frame(performance.now());
+    const observer = inFooter ? new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        cancelAnimationFrame(request);
+        request = 0;
+      } else if (!request) {
+        previous = 0;
+        request = requestAnimationFrame(frame);
+      }
+    }) : null;
+    observer?.observe(button);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(request);
     };
-  }, [spot, staticMode]);
+  }, [spot, resting, staticMode, mode]);
 
   return (
     <>
@@ -341,12 +381,12 @@ function WalkingSteve({ staticMode }: { staticMode: boolean }) {
         type="button"
         aria-label="Grab Steve. Press Enter then Delete to hide, or Escape to cancel."
         aria-pressed={held}
-        title={placement && !staticMode ? "Drag to move or tap to resume walking" : "Drag Steve to the bottom, footer or bin"}
+        title={resting && !staticMode ? "Drag to move or tap to resume walking" : "Drag Steve to the bottom, footer or bin"}
         style={spot ? {
-          left: `clamp(22px, ${spot.x * 100}%, 100% - 22px)`,
+          left: resting ? `clamp(22px, ${spot.x * 100}%, 100% - 22px)` : 0,
           top: spot.footerY === undefined ? undefined : `clamp(35px, ${spot.footerY * 100}%, 100% - 35px)`,
         } : undefined}
-        className={`${spot?.footerY !== undefined ? "absolute" : "fixed bottom-[env(safe-area-inset-bottom)] left-0"} ${spot ? "overflow-clip" : ""} z-[105] h-[54px] w-11 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]`}
+        className={`${spot?.footerY !== undefined ? "absolute" : "fixed bottom-[env(safe-area-inset-bottom)] left-0"} ${resting ? "overflow-clip" : ""} z-[105] h-[54px] w-11 cursor-grab touch-none select-none active:cursor-grabbing sm:h-[70px]`}
         onPointerDown={event => {
           if (!event.isPrimary || event.button !== 0 || grab.current) return;
           event.preventDefault();
