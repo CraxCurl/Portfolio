@@ -1,10 +1,11 @@
 "use client";
 
+import FlowerHeart, { type Origin } from "./FlowerHeart";
 import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { drawBuilder, drawReturn, plans, returnDuration, workTime } from "./builder-art";
-import { bridgeDuration, bridgePose, drawBridge, drawFlowers, giftDuration, giftPose, releaseHeart } from "./builder-routines";
+import { bridgeDuration, bridgePose, drawBridge, drawFlowers, giftDuration, giftPose, activityDeck, drawExtra, drawFireflies, extraPose, type Activity } from "./builder-routines";
 import { setStevePreference, useStevePreference } from "./steve-preference";
 
 export default function Builder() {
@@ -58,7 +59,7 @@ function ReturningSteve() {
 
 function WalkingSteve() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const heart = useRef<SVGSVGElement>(null);
+  const [heart, setHeart] = useState<Origin | null>(null);
   const handle = useRef<HTMLButtonElement>(null);
   const bin = useRef<HTMLDivElement>(null);
   const grab = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -104,16 +105,18 @@ function WalkingSteve() {
     const button = handle.current;
     if (!button || !surface || !ctx) return;
 
-    let flight: Animation | undefined;
+    const drawActivity = activityDeck();
+    let next: Activity = "build";
+    let clock = 0;
     let scale = 1;
     let span = 0;
-    let phase: "build" | "bridge" | "flowers" | "walk" = "build";
+    let phase: Activity | "walk" = "build";
     let start = 0;
     let end = 0;
     let heading = 1;
     let direction = 1;
     let lift = 0;
-    let job = 0;
+    let job = Math.floor(Math.random() * plans.length);
     let elapsed = 0;
     let previous = 0;
     let request = 0;
@@ -153,18 +156,23 @@ function WalkingSteve() {
       }
 
       elapsed += dt;
+      clock += dt;
       const length = Math.abs(end - start);
       const duration = { build: workTime(plan), bridge: bridgeDuration,
-        flowers: giftDuration, walk: length / 82 }[phase];
+        flowers: giftDuration, fish: 5.8, juggle: 5, kite: 6, walk: length / 82 }[phase];
       if (elapsed >= duration) {
         elapsed = 0;
-        if (phase === "build" || phase === "flowers") {
-          nextStop();
-          phase = phase === "build" && Math.abs(end - start) >= 48 ? "bridge" : "walk";
-        } else {
+        if (phase === "walk") {
           start = end;
-          phase = phase === "bridge" ? "flowers" : "build";
-          if (phase === "build") job++;
+          phase = next;
+        } else {
+          if (phase === "bridge") start = end;
+          next = drawActivity();
+          if (next === "build") {
+            job = (job + 1 + Math.floor(Math.random() * (plans.length - 1))) % plans.length;
+          }
+          nextStop();
+          phase = next === "bridge" ? "bridge" : "walk";
         }
         return;
       }
@@ -174,7 +182,7 @@ function WalkingSteve() {
       const position = start + (end - start) * progress;
       direction = heading;
       if (bridge?.crossing === 1) direction = -heading;
-      if (phase === "build" || phase === "flowers") {
+      if (phase !== "walk" && phase !== "bridge") {
         if (position < 55) direction = 1;
         else if (span - position < 55) direction = -1;
       }
@@ -199,17 +207,18 @@ function WalkingSteve() {
       }
       ctx.scale(direction, 1);
       ctx.translate(0, -lift);
-      const gesture = phase === "flowers" ? giftPose(elapsed) : bridge?.gesture;
+      const gesture = phase === "flowers" ? giftPose(elapsed) : bridge?.gesture ?? extraPose(phase, elapsed);
       if (phase === "build") drawBuilder(ctx, plan, elapsed, 0, false);
       else drawBuilder(ctx, plan, 0, stride, true, false, gesture);
+      drawExtra(ctx, phase, elapsed);
+      if (document.documentElement.classList.contains("dark")) drawFireflies(ctx, clock);
       if (phase === "flowers") {
         drawFlowers(ctx, elapsed);
         // Trigger once as the hand reaches full extension.
-        if (elapsed >= 3 && elapsed - dt < 3 && heart.current) {
+        if (elapsed >= 3 && elapsed - dt < 3) {
           const hand = giftPose(elapsed);
           const ground = surface.getBoundingClientRect().bottom - 3 * scale;
-          flight = releaseHeart(heart.current, x + direction * (hand.x + 1) * scale,
-            ground + (hand.y - 12) * scale);
+          setHeart({ x: x + direction * (hand.x + 1) * scale, y: ground + (hand.y - 12) * scale });
         }
       }
       ctx.restore();
@@ -219,7 +228,6 @@ function WalkingSteve() {
     window.addEventListener("resize", resize);
     request = requestAnimationFrame(frame);
     return () => {
-      flight?.cancel();
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(request);
     };
@@ -227,12 +235,7 @@ function WalkingSteve() {
 
   return (
     <>
-      <svg ref={heart} aria-hidden="true" viewBox="0 0 12 10" shapeRendering="crispEdges"
-        className="pointer-events-none fixed top-0 left-0 z-[103] w-5 opacity-0">
-        <path fill="#871436" d="M1 0h4v1h2V0h4v1h1v4h-1v1h-1v1H9v1H8v1H7v1H5V9H4V8H3V7H2V6H1V5H0V1h1Z" />
-        <path fill="#ff3865" d="M2 1h2v1h4V1h2v1h1v3H9v1H8v1H7v1H5V7H4V6H3V5H1V2h1Z" />
-        <path fill="#fff" d="M2 2h2v1H2Z" />
-      </svg>
+      {heart && <FlowerHeart origin={heart} />}
       {held && (
         <div aria-hidden="true" className="fixed inset-0 z-[104] cursor-grabbing touch-none bg-black/20 backdrop-blur-sm">
           <div ref={bin}

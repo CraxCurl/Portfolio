@@ -49,23 +49,6 @@ export function drawFlowers(ctx: CanvasRenderingContext2D, time: number) {
   });
 }
 
-// The heart needs its own layer to travel beyond the small sprite canvas.
-export function releaseHeart(heart: SVGSVGElement, x: number, y: number) {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const drift = x < window.innerWidth / 2 ? 1 : -1;
-  const sway = Math.min(32, window.innerWidth * .07, x - 11, window.innerWidth - x - 11) * drift;
-  const frames = [0, .1, .28, .52, .76, .92, 1].map((t, i) => {
-    const left = x + (reduced ? 0 : sway * Math.sin(t * 4 * Math.PI));
-    const top = reduced ? y - 12 : y - (y + 12) * t;
-    return {
-      offset: t,
-      transform: `translate3d(${left - 10}px,${top - 10}px,0) scale(${i === 0 ? .5 : 1})`,
-      opacity: i === 0 || t === 1 ? 0 : 1,
-    };
-  });
-  return heart.animate(frames, { duration: reduced ? 900 : 3400, easing: "ease-in-out" });
-}
-
 // The bridge stays in world space while the canvas follows Steve.
 export function bridgePose(time: number) {
   const crossing = clamp((time - 2.1) / 1.4);
@@ -106,4 +89,100 @@ export function drawBridge(ctx: CanvasRenderingContext2D, time: number, span: nu
       }
     }
   }
+}
+
+export const activities = ["build", "flowers", "bridge", "fish", "juggle", "kite"] as const;
+export type Activity = typeof activities[number];
+
+// Draw without replacement and keep the last two jobs out of the next draw.
+export function activityDeck() {
+  let pool: Activity[] = [...activities].filter(a => a !== "build");
+  const recent: Activity[] = ["build"];
+  return () => {
+    if (!pool.length) pool = [...activities];
+    const options = pool.filter(a => !recent.includes(a));
+    const next = options[Math.floor(Math.random() * options.length)];
+    pool.splice(pool.indexOf(next), 1);
+    recent.unshift(next);
+    recent.length = Math.min(2, recent.length);
+    return next;
+  };
+}
+
+export function extraPose(activity: Activity | "walk", t: number): Gesture | undefined {
+  if (activity === "fish") return { x: 10, y: -16 - 10 * clamp((t - 3.6) * 2) };
+  if (activity === "juggle") return { x: 10, y: -19 + 3 * Math.cos(t * 12) };
+  if (activity === "kite") return { x: 10, y: -24 + 2 * Math.sin(t * 4) };
+}
+
+export function drawExtra(ctx: CanvasRenderingContext2D, activity: Activity | "walk", t: number) {
+  const hand = extraPose(activity, t);
+  if (!hand) return;
+  const r = painter(ctx);
+  function line(x: number, y: number, u: number, v: number, color: string) {
+    const n = Math.ceil(Math.hypot(u - x, v - y)) || 1;
+    for (let i = 0; i <= n; i++) r(x + (u - x) * i / n, y + (v - y) * i / n, 1, 1, color);
+  }
+
+  if (activity === "fish") {
+    const pull = clamp((t - 3.6) * 2);
+    const tip = 31 - pull * 11;
+    const x = 38 - pull * 10;
+    const y = -5 - pull * 25 + Math.sin(t * 7);
+    r(15, -4, 37, 4, "#1878af");
+    for (let i = 0; i < 4; i++) r(17 + i * 9 + Math.sin(t * 4), -5, 6, 2, "#68dcfa");
+    line(10, hand.y, tip, hand.y - 16, ink);
+    line(10, hand.y + 1, tip, hand.y - 15, "#ad6933");
+    line(tip, hand.y - 16, x, y, "#8995a1");
+    r(x - 1, y - 2, 3, 3, "#f5374d");
+    if (pull > 0) {
+      r(x - 4, y, 10, 6, ink);
+      r(x - 3, y + 1, 8, 4, "#ff9634");
+      r(x - 2, y + 1, 1, 1, ink);
+      r(x + 6, y + 1 + Math.sin(t * 18), 3, 4, "#ff9634");
+      for (let i = 0; i < 4; i++) r(36 + (i - 2) * pull * 7, -5 - 12 * Math.sin(pull * Math.PI), 2, 2, "#68dcfa");
+    }
+  } else if (activity === "juggle") {
+    ["#ff4166", "#ffcb38", "#36cee5"].forEach((color, i) => {
+      const phase = (t * .74 + i / 3) % 1;
+      const x = 13 + 9 * Math.sin(phase * Math.PI * 2);
+      const y = -18 - 39 * 4 * phase * (1 - phase);
+      r(x - 3, y - 3, 7, 7, ink);
+      r(x - 2, y - 2, 5, 5, color);
+      r(x - 1, y - 1, 2, 1, "#fff");
+    });
+  } else {
+    const wind = Math.min(1, t, 6 - t);
+    const x = 22 + wind * (16 + 5 * Math.sin(t * 2));
+    const y = -30 - wind * (29 + 4 * Math.sin(t * 3));
+    line(10, hand.y, x, y, "#96856c");
+    for (let i = 0; i < 12; i++) {
+      r(x + 3 * Math.sin(i * .5 + t * 6), y + 9 + i, 2, 2, i % 4 ? "#f55563" : "#f4a733");
+    }
+    for (let j = -9; j <= 9; j++) {
+      const w = Math.round((10 - Math.abs(j)) * .75);
+      r(x - w, y + j, w, 1, j < 0 ? "#ff4166" : "#ffb32e");
+      r(x, y + j, w, 1, j < 0 ? "#ffb32e" : "#cf2350");
+    }
+  }
+}
+
+export function drawFireflies(ctx: CanvasRenderingContext2D, time: number) {
+  const r = painter(ctx);
+  const glow = .5 + .5 * Math.sin(time * 5);
+  // A lantern on the back of his belt attracts a small swarm.
+  r(-7, -19, 6, 9, ink);
+  r(-6, -17, 4, 5, "#ffac35");
+  r(-5, -16, 2, 3, "#fffcd3");
+  ctx.save();
+  const gather = .5 + .5 * Math.cos(time * 1.4);
+  for (let i = 0; i < 6; i++) {
+    const x = -4 + 4 * Math.sin(i + time) + (20 + i * 4) * gather * (.5 + .5 * Math.sin(time * 2 + i * 3));
+    const y = -14 - (8 + gather * 40) * (.5 + .5 * Math.cos(time * 1.6 + i * 2));
+    ctx.globalAlpha = .1 + glow * .1;
+    r(x - 2, y - 2, 6, 6, "#faff52");
+    ctx.globalAlpha = .55 + .45 * Math.sin(time * 4 + i);
+    r(x, y, 2, 2, "#faff94");
+  }
+  ctx.restore();
 }
