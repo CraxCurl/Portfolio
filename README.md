@@ -11,7 +11,7 @@ I study computer science with a focus on AI and robotics at VIT Chennai. This po
 | [Home](https://yourthera.xyz/) | An interactive technology cube, coding activity, featured project and résumé |
 | [Journey](https://yourthera.xyz/journey) | A timeline of education, training and club roles with expandable details |
 | [Arsenal](https://yourthera.xyz/arsenal) | Searchable skills grouped by category, with self-assessed confidence ratings |
-| [Adventures](https://yourthera.xyz/adventures) | A searchable project gallery featuring Pixel Heist, a live image trivia game built for TechnoVIT Expo 2026 |
+| [Adventures](https://yourthera.xyz/adventures) | A searchable project gallery featuring AscendIQ, a multi-agent AI career copilot |
 | [Playworld](https://yourthera.xyz/playworld) | Hackathon results, open source selections and certifications |
 | [Contact](https://yourthera.xyz/contact) | A message form, email address and social links |
 
@@ -47,7 +47,7 @@ All six pages are prerendered with their main content in the initial HTML. The [
 ## Update the portfolio
 
 - Edit [`lib/data.ts`](lib/data.ts) for profile details, navigation, timeline entries, skills, projects and achievements. Set `featured: true` on one project to feature it on Home and Adventures.
-- Update [the Adventures gallery](app/adventures/AdventuresClient.tsx) and [public assets](public/) together when replacing the Pixel Heist screenshots. The résumé and avatar also live in `public/`.
+- Update the project screenshot entries in [`lib/data.ts`](lib/data.ts) and [public assets](public/) together when replacing the Pixel Heist screenshots. The résumé and avatar also live in `public/`.
 - Adjust the palette, focus styles and reduced-motion rules in [`app/globals.css`](app/globals.css). The [landscapes](components/Landscape.tsx) and [technology cube](components/TechCube.tsx) define the hero artwork.
 - Review [site metadata and structured data](app/layout.tsx), [page metadata](lib/metadata.ts), [sitemap](app/sitemap.ts) and [robots rules](app/robots.ts) when changing the domain or adding routes.
 

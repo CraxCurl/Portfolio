@@ -281,12 +281,14 @@ export type Project = {
   year: string;
   accent: "pink" | "lime" | "sky" | "violet" | "amber";
   featured?: boolean;
+  screenshots?: { src: string; alt: string; caption: string }[];
   highlight?: string;
 };
 
 export const projects: Project[] = [
   {
     name: "AscendIQ",
+    featured: true,
     tagline: "Multi agent AI career copilot",
     description:
       "Upload a CV, state your goals, and get a full dashboard of career intelligence: skill gaps against your target role, a personalised roadmap, ATS insights, matched hackathons and internships, plus an interviewer bot that knows your history. Five specialised micro agents run in parallel: resume/ATS, skills, roadmap, opportunities, and interviews, orchestrated by a master agent with a fault tolerant fallback engine so the dashboard reliably renders even if an individual agent fails.",
@@ -300,7 +302,10 @@ export const projects: Project[] = [
   },
   {
     name: "Pixel Heist",
-    featured: true,
+    screenshots: [
+      { src: "/heist-waiting.webp", alt: "Pixel Heist waiting for the organizer to upload an image", caption: "Waiting room" },
+      { src: "/heist-answer.webp", alt: "Pixel Heist revealing the answer with confetti and elapsed time", caption: "Answer reveal" },
+    ],
     tagline: "Live image trivia for TechnoVIT Expo 2026",
     description:
       "How can a host reveal clues without giving away the answer? Pixel Heist starts with a pixelated image. Each hint reveals more detail, while Socket.IO keeps the host and audience screens in sync.",
