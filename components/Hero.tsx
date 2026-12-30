@@ -42,7 +42,7 @@ export default function Hero() {
         />
       ))}
 
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12 lg:pb-14">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12 lg:pb-14 xl:grid-cols-[57fr_43fr]">
         {/* Title screen */}
         <div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -64,13 +64,13 @@ export default function Hero() {
 
           <h1
             id="home-heading"
-            className="retro text-pixel mt-4 text-2xl leading-[1.35] text-foreground sm:text-4xl lg:text-[clamp(3rem,4.8vw,3.6rem)]"
+            className="retro text-pixel mt-4 text-2xl leading-[1.35] text-foreground sm:text-4xl lg:text-[clamp(3rem,4.8vw,4.75rem)]"
           >
             <span className="block">{profile.titleTop} </span>
             <span className="mt-2 block text-primary">{profile.titleBottom}</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground xl:max-w-[68ch] xl:text-[clamp(1rem,1.15vw,1.25rem)]">
             {profile.tagline}
           </p>
 

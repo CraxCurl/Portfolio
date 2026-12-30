@@ -111,6 +111,8 @@ html.light { color-scheme: light; }
 }
 
 @theme inline {
+  /* Shared page width grows with desktop displays and caps on ultrawide screens. */
+  --container-6xl: clamp(72rem, 92vw, 104rem);
   --font-sans: var(--font-body), ui-monospace, "Courier New", monospace;
   --font-mono: var(--font-body), ui-monospace, monospace;
   --font-pixel: var(--font-press-start), "Press Start 2P", system-ui, sans-serif;

@@ -29,8 +29,8 @@ export default function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <div className="relative border-b-4 border-foreground bg-card/60 px-5 pt-28 pb-10 sm:px-8 sm:pt-32 sm:pb-12 dark:border-ring">
-      <div className="mx-auto max-w-6xl">
+    <div className="relative border-b-4 border-foreground bg-card/60 pt-28 pb-10 sm:pt-32 sm:pb-12 dark:border-ring">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Breadcrumb & Navigation Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">

@@ -20,7 +20,7 @@ export default function TechCube() {
   const [drag, setDrag] = useState(0);
   const [, name, tools] = faces[((turn % 4) + 4) % 4];
   return (
-    <div className="mx-auto w-full max-w-md text-center">
+    <div className="mx-auto w-full max-w-md text-center xl:max-w-none">
       <div className="relative isolate overflow-hidden border-2 border-foreground bg-[#aae1f6] dark:bg-card">
         <PixelSun />
         <div className="absolute inset-x-0 bottom-0 -z-10">
