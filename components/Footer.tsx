@@ -1,4 +1,5 @@
 import FooterTicker from "./FooterTicker";
+import VisitorCounter from "./VisitorCounter";
 import Builder from "./Builder";
 import Link from "next/link";
 import { profile } from "@/lib/data";
@@ -55,7 +56,7 @@ export default function Footer() {
       </FooterTicker>
 
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div>
             <Link
               href="/"
@@ -71,6 +72,7 @@ export default function Footer() {
               {profile.headline}
             </p>
           </div>
+          <VisitorCounter />
           <div className="flex items-center gap-4">
             <Button asChild size="icon" variant="ghost" aria-label="GitHub profile">
               <a href={profile.links.github} target="_blank" rel="noreferrer">

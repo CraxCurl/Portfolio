@@ -38,6 +38,12 @@ You can browse the portfolio without email credentials. To send messages, copy [
 
 The [contact endpoint](app/api/contact/route.ts) validates submissions, rate-limits requests and sends the message before attempting a separate confirmation email.
 
+### Footer visitor counter
+
+The footer estimates unique browsers since counting began. A first-party cookie marks a browser as counted for one year. Clearing cookies or switching browsers can add another visit. The private Vercel Blob store holds only the total in `portfolio/visitors.json`.
+
+Connect a private Blob store using Vercel OIDC (`BLOB_STORE_ID`) or set `BLOB_READ_WRITE_TOKEN` for a separate development store. Without storage, the counter displays `--`. The counter runs through `POST /api/visitors` after a page becomes visible.
+
 ## How it works
 
 The site uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4. SVG landscapes, a CSS 3D cube and a canvas character create the pixel-art scenes. Press Start 2P is used for display text and Geist Mono for body copy.
