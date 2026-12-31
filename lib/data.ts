@@ -323,6 +323,10 @@ export const projects: Project[] = [
   },
   {
     name: "AC Feud",
+    screenshots: [
+      { src: "/ac-feud-1.webp", alt: "AC Feud landing page with the Play the Feud invitation for the Android Club expo", caption: "Game lobby" },
+      { src: "/ac-feud-2.webp", alt: "AC Feud team name form with instructions for joining a match", caption: "Join a team" },
+    ],
     tagline: "Real time multiplayer game show platform",
     description:
       "Built for Club Expo 2026 at VIT Chennai. A full stack live multiplayer game show inspired by Family Feud for campus audiences. Features instant mobile browser buzzers via QR code, real time bidirectional WebSocket synchronization between host and stage screens, programmatic Web Audio sound synthesis, and custom survey management.",
@@ -372,6 +376,9 @@ export const projects: Project[] = [
   },
   {
     name: "ACMURDLE",
+    screenshots: [
+      { src: "/acmurdle-1.webp", alt: "ACMURDLE investigation dossier with team registration waiting for the host", caption: "Investigator lobby" },
+    ],
     tagline: "Interactive mystery investigation platform",
     description:
       "Built for the Agent Arena event at Android Club VITC. An interactive murder mystery web application where participants review case files, analyze clues, interrogate logic detectives, and submit crime deductions in real time.",
@@ -385,6 +392,10 @@ export const projects: Project[] = [
   },
   {
     name: "Acadly",
+    screenshots: [
+      { src: "/acadly-1.webp", alt: "Acadly welcome screen with teacher and student access options", caption: "Role selection" },
+      { src: "/acadly-2.webp", alt: "Acadly teacher login for classroom sessions and attendance", caption: "Teacher sign-in" },
+    ],
     tagline: "Real time classroom ecosystem",
     description:
       "Teachers get QR attendance, Excel registry uploads and doubt resolution with image support; students mark presence and send private queries from mobile. Adds targeted announcements on top of a streamlined UI for both sides of the classroom.",
@@ -397,6 +408,10 @@ export const projects: Project[] = [
   },
   {
     name: "RC Swarm Drone",
+    screenshots: [
+      { src: "/rc-swarm-1.webp", alt: "Offline SWAMP fleet overview with Wi-Fi and USB connection options", caption: "Fleet · local preview" },
+      { src: "/rc-swarm-2.webp", alt: "SWAMP setup guide for connecting a drone fleet in the local interface", caption: "Setup · local preview" },
+    ],
     tagline: "Autonomous swarm drone coordination & FPV ground station",
     description:
       "Interdisciplinary IDP project developing an autonomous drone swarm coordination engine, FPV ground control station, computer vision pipeline, and UDP flight telemetry decoder.",
@@ -409,6 +424,10 @@ export const projects: Project[] = [
   },
   {
     name: "EventHub Scraper",
+    screenshots: [
+      { src: "/eventhub-1.webp", alt: "VITC Event Radar home page showing campus event totals", caption: "Event Radar" },
+      { src: "/eventhub-2.webp", alt: "Campus event cards alongside search, category, fee and date filters", caption: "Browse events" },
+    ],
     tagline: "Modern glassmorphic VIT EventHub scraper & portal",
     description:
       "Scrapes and consolidates VIT Chennai EventHub listings into a responsive glassmorphic dashboard with live sync, category filters, calendar export, and search.",
@@ -421,6 +440,10 @@ export const projects: Project[] = [
   },
   {
     name: "AgriX",
+    screenshots: [
+      { src: "/agrix-1.webp", alt: "AgriX smart farming sign-in screen with a sandbox login option", caption: "Farm sign-in" },
+      { src: "/agrix-2.webp", alt: "AgriX account creation form with preferred language selection", caption: "Registration" },
+    ],
     tagline: "Weather and crop health for farmers",
     description: "Combines local rain forecasts with irrigation advice. Farmers can upload a leaf photo to check for possible diseases and review the model’s confidence alongside suggested next steps.",
     stack: ["JavaScript", "AI", "Weather APIs"],
@@ -442,6 +465,9 @@ export const projects: Project[] = [
   },
   {
     name: "Smart Irrigation",
+    screenshots: [
+      { src: "/irrigation-1.webp", alt: "Plant Pilot sign-in screen for garden management", caption: "Plant Pilot sign-in" },
+    ],
     tagline: "IoT soil moisture & automated telemetry",
     description:
       "Automated irrigation monitoring dashboard integrating soil moisture thresholds, relay controls, and sensor state telemetry for smart resource management.",
@@ -454,6 +480,10 @@ export const projects: Project[] = [
   },
   {
     name: "VBridge",
+    screenshots: [
+      { src: "/vbridge-1.webp", alt: "VBridge landing page with Windows and Android download options", caption: "Audio relay" },
+      { src: "/vbridge-2.webp", alt: "VBridge setup steps for pairing a phone with a Windows audio server", caption: "Setup guide" },
+    ],
     tagline: "Ultra low latency audio relay & mixing system",
     description:
       "Real time audio bridge streaming uncompressed 48 kHz stereo audio from Android to a Windows PC and Bluetooth earbuds over Wi Fi UDP with WASAPI low latency rendering.",
