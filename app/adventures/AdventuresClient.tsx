@@ -1,7 +1,7 @@
 "use client";
 
 import ProjectScreenshots from "@/components/ProjectScreenshots";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Play, Sparkles, Filter } from "lucide-react";
 import { featuredProject, projects, type Project, type ProjectCategory } from "@/lib/data";
 import PageHeader from "@/components/PageHeader";
@@ -132,6 +132,7 @@ function ProjectDialog({
 export default function AdventuresClient() {
   const [selectedCategory, setSelectedCategory] = useState<"all" | ProjectCategory>("all");
 
+  const searchInput = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const search = query.trim().toLowerCase();
   const filteredProjects = projects.filter((project) => {
@@ -163,13 +164,25 @@ export default function AdventuresClient() {
       </PageHeader>
 
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        <input type="search" aria-label="Search projects by name or technology"
+        <input ref={searchInput} type="search" aria-label="Search projects by name or technology"
           className="mb-5 w-full border-2 border-foreground bg-card p-3 text-sm focus:outline-primary"
           placeholder="Search projects or tech (Python, React, ESP32...)"
           value={query} onChange={event => setQuery(event.target.value)} />
-        <p role="status" className="mb-4 text-sm">
-          {filteredProjects.length ? `Matching projects: ${filteredProjects.length}` : "No matches. Try another technology or category."}
-        </p>
+        <div className="mb-4 flex min-h-10 flex-wrap items-center justify-between gap-2">
+          <p role="status" className="text-sm">
+            {filteredProjects.length ? `Showing ${filteredProjects.length} of ${projects.length} projects` : "No matches. Try another technology or category."}
+          </p>
+          {(query || selectedCategory !== "all") && (
+            <button type="button" className="cursor-pointer py-2 text-sm font-bold text-primary underline underline-offset-4"
+              onClick={() => {
+                setQuery("");
+                setSelectedCategory("all");
+                searchInput.current?.focus();
+              }}>
+              Clear search and filters
+            </button>
+          )}
+        </div>
         <Reveal className="mb-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-border pb-5">
             <div className="flex items-center gap-2">
@@ -236,7 +249,7 @@ export default function AdventuresClient() {
               font="normal"
               className="[--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(8)] border-2 border-accent"
             >
-              <CardContent className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
+              <CardContent className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="retro flex items-center gap-2 text-[9px] text-accent uppercase font-bold">
@@ -264,7 +277,6 @@ export default function AdventuresClient() {
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     {featuredProject.description}
                   </p>
-                  <ProjectScreenshots project={featuredProject} />
                 </div>
 
                 <div className="flex flex-col justify-between gap-6 border-t-2 border-dashed border-border pt-6 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-10">
@@ -275,6 +287,7 @@ export default function AdventuresClient() {
                     <StackList stack={featuredProject.stack} />
                   </div>
 
+                  <ProjectScreenshots project={featuredProject} />
                   <div className="flex flex-wrap items-center gap-3">
                     {featuredProject.live && (
                       <Button asChild size="sm" className="text-[9px]">

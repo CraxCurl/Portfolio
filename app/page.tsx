@@ -137,7 +137,7 @@ export default function Home() {
             </div>
 
             <Card font="normal" className="[--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(8)]">
-              <CardContent className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
+              <CardContent className="grid gap-8 lg:grid-cols-2 lg:items-center">
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <Badge className="text-[8px] bg-accent text-accent-foreground">
@@ -161,8 +161,6 @@ export default function Home() {
                     {featuredProject.description}
                   </p>
 
-                  <ProjectScreenshots project={featuredProject} />
-
                   <div className="mt-6 flex flex-wrap gap-2">
                     {featuredProject.stack.map((tech) => (
                       <Badge key={tech} variant="outline" className="text-[8px]">
@@ -172,22 +170,27 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-4 lg:items-end">
-                  {featuredProject.live && (
-                    <Button asChild size="lg" className="w-full text-[10px] sm:w-auto">
-                      <a href={featuredProject.live} target="_blank" rel="noreferrer">
-                        <Play className="mr-2 size-3.5" />
-                        Launch Live App
-                      </a>
-                    </Button>
-                  )}
+                <div className="grid gap-6">
+                  <ProjectScreenshots project={featuredProject} />
+                  <div className="flex flex-wrap gap-5">
+                    {featuredProject.live && (
+                      <Button asChild size="lg" className="w-full text-[10px] sm:w-auto">
+                        <a href={featuredProject.live} target="_blank" rel="noreferrer">
+                          <Play className="mr-2 size-3.5" />
+                          Launch Live App
+                        </a>
+                      </Button>
+                    )}
 
-                  <Button asChild variant="outline" size="lg" className="w-full text-[10px] sm:w-auto">
-                    <Link href="/adventures">
-                      All projects
-                      <ArrowRight className="ml-2 size-3.5" />
-                    </Link>
-                  </Button>
+                    {featuredProject.repo && (
+                      <Button asChild variant="outline" size="lg" className="w-full text-[10px] sm:w-auto">
+                        <a href={featuredProject.repo} target="_blank" rel="noreferrer">
+                          Source code
+                          <ArrowRight className="ml-2 size-3.5" />
+                        </a>
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </CardContent>
             </Card>
